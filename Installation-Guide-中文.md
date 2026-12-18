@@ -1,0 +1,358 @@
+# HQPlayer Assistant (HQPA) — 平台安装指南
+
+**版本：1.1.0-beta.1217**
+
+---
+
+## 1. 平台：Linux x64
+
+### 安装文件
+
+- `hqpa-linux-x64.tar.gz`
+- `install-hqpa-linux.sh`
+- `uninstall-hqpa-linux.sh`
+
+### 压缩包内容
+
+- `hqpa-linux-x64`
+
+### 安装步骤
+
+1. 下载上述所有文件，并将它们放在同一目录。
+2. 打开终端，执行：
+
+```bash
+chmod +x install-hqpa-linux.sh uninstall-hqpa-linux.sh
+sudo ./install-hqpa-linux.sh
+```
+
+安装程序自动完成：
+
+- 检测 Linux 系统架构。
+- 将 HQPA 安装至 `/opt/hqpa`。
+- 配置 systemd 服务，以当前用户身份运行。
+- 提示配置启动参数。
+- 启用开机自动启动及故障自动重启。
+
+### 启动参数
+
+安装程序将提示配置以下参数：
+
+- HTTP 端口（默认：`7777`）
+- Jellyfin URI 模式（默认：`local`）
+- HTTP 播放传输模式（默认：`add`）
+- Roon Core 显示地址（可选）
+- Roon Extension Gateway 地址（可选）
+
+参数保存在：
+
+`/opt/hqpa/hqpa.env`
+
+### 访问 HQPA
+
+```text
+http://<Linux-IP>:7777
+```
+
+### 服务管理
+
+```bash
+sudo systemctl status hqpa
+sudo systemctl start hqpa
+sudo systemctl stop hqpa
+sudo systemctl restart hqpa
+sudo journalctl -u hqpa -f
+```
+
+### 升级
+
+下载新版 `hqpa-linux-x64.tar.gz`，将其放在安装脚本旁边，然后执行：
+
+```bash
+sudo ./install-hqpa-linux.sh
+```
+
+安装程序停止现有服务并替换 HQPA 可执行文件。原有配置、数据库、播放列表、启动参数及其他文件均予以保留。
+
+### 卸载
+
+执行：
+
+```bash
+sudo ./uninstall-hqpa-linux.sh
+```
+
+安装程序提供以下三种选择：
+
+1. 删除服务及可执行文件，保留配置和用户数据。
+2. 完全删除 `/opt/hqpa`，包括所有配置和用户数据（需要确认）。
+3. 取消卸载，不进行任何修改。
+
+---
+
+## 2. 平台：Linux ARM64
+
+### 安装文件
+
+- `hqpa-linux-arm64.tar.gz`
+- `install-hqpa-linux.sh`
+- `uninstall-hqpa-linux.sh`
+
+### 压缩包内容
+
+- `hqpa-linux-arm64`
+
+### 安装步骤
+
+1. 下载上述所有文件，并将它们放在同一目录。
+2. 打开终端，执行：
+
+```bash
+chmod +x install-hqpa-linux.sh uninstall-hqpa-linux.sh
+sudo ./install-hqpa-linux.sh
+```
+
+安装程序自动检测 ARM64 架构，并选择对应的可执行文件。
+
+安装、启动参数配置、服务管理、升级及卸载操作均与 Linux x64 相同。
+
+**安装目录：** `/opt/hqpa`  
+**服务管理：** systemd  
+**运行方式：** 独立可执行文件，无需安装 Node.js。
+
+---
+
+## 3. 平台：macOS ARM64
+
+### 安装文件
+
+- `hqpa-macos-arm64.tar.gz`
+- `install-hqpa-macos.sh`
+- `uninstall-hqpa-macos.sh`
+
+### 压缩包内容
+
+- `hqpa-macos-arm64`
+
+### 安装步骤
+
+1. 下载上述所有文件，并将它们放在同一目录。
+2. 打开终端（Terminal），执行：
+
+```bash
+chmod +x install-hqpa-macos.sh uninstall-hqpa-macos.sh
+sudo ./install-hqpa-macos.sh
+```
+
+安装程序自动完成：
+
+- 将 HQPA 安装至 `/opt/hqpa`。
+- 配置系统级 LaunchDaemon（不是 LaunchAgent）。
+- 服务以执行 sudo 命令的当前用户身份运行，而不是以 root 身份运行。
+- 提示配置启动参数。
+- 启用开机自动启动及故障自动重启。
+
+### 启动参数
+
+安装程序将提示配置以下参数：
+
+- HTTP 端口（默认：`7777`）
+- Jellyfin URI 模式（默认：`local`）
+- HTTP 播放传输模式（默认：`add`）
+- Roon Core 显示地址（可选）
+- Roon Extension Gateway 地址（可选）
+
+参数保存在：
+
+`/opt/hqpa/hqpa.args`
+
+### 访问 HQPA
+
+```text
+http://<Mac-IP>:7777
+```
+
+### 服务管理
+
+```bash
+# 查看服务状态
+sudo launchctl print system/com.hqpa.server
+
+# 启动或重启服务
+sudo launchctl kickstart -k system/com.hqpa.server
+
+# 停止服务
+sudo launchctl bootout system/com.hqpa.server
+```
+
+服务日志：
+
+- `/opt/hqpa/logs/hqpa.log`
+- `/opt/hqpa/logs/hqpa-error.log`
+
+### 升级
+
+下载新版 `hqpa-macos-arm64.tar.gz`，将其放在安装脚本旁边，然后执行：
+
+```bash
+sudo ./install-hqpa-macos.sh
+```
+
+安装程序停止现有 LaunchDaemon 并替换 HQPA 可执行文件。原有配置、数据库、播放列表、启动参数及其他文件均予以保留。
+
+### 卸载
+
+执行：
+
+```bash
+sudo ./uninstall-hqpa-macos.sh
+```
+
+安装程序提供以下三种选择：
+
+1. 删除 LaunchDaemon 及可执行文件，保留配置和用户数据。
+2. 完全删除 `/opt/hqpa`，包括所有配置和用户数据（需要确认）。
+3. 取消卸载，不进行任何修改。
+
+**安装目录：** `/opt/hqpa`  
+**服务管理：** LaunchDaemon  
+**运行方式：** 独立可执行文件，无需安装 Node.js。
+
+---
+
+## 4. 平台：Windows x64
+
+### 安装文件
+
+- `hqpa-win-x64.zip`
+- `install-hqpa-windows.ps1`
+- `uninstall-hqpa-windows.ps1`
+
+### 压缩包内容
+
+- `hqpa-win-x64.exe`
+
+### 安装步骤
+
+1. 下载上述三个文件，并将它们放在同一目录。
+2. 以管理员身份打开 PowerShell。
+3. 如果 Windows 阻止执行下载的脚本，解除文件阻止：
+
+```powershell
+Unblock-File .\install-hqpa-windows.ps1
+Unblock-File .\uninstall-hqpa-windows.ps1
+```
+
+4. 如果当前 PowerShell 执行策略不允许运行脚本，可以临时允许当前会话执行：
+
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass -Force
+```
+
+该设置仅对当前 PowerShell 会话有效，不会永久修改系统执行策略。如果当前执行策略已经允许运行脚本，则无需执行此步骤。
+
+5. 运行安装程序：
+
+```powershell
+.\install-hqpa-windows.ps1
+```
+
+安装程序自动完成：
+
+- 解压 HQPA 并安装至 `C:\HQPA`。
+- 下载并配置 WinSW。
+- 将 HQPA 注册为 Windows 服务。
+- 提示输入 Windows 用户账户凭据，并配置服务以该账户身份运行（而不是 LocalSystem）。
+- 提示配置 HQPA 启动参数。
+- 启用开机自动启动及故障自动重启。
+- 启动服务。
+
+首次安装 Windows 服务时，需要根据 WinSW 的提示输入 Windows 账户密码。
+
+Windows Hello PIN 不能代替 Windows 账户密码。
+
+### 启动参数
+
+安装程序将提示配置以下参数：
+
+- HTTP 端口（默认：`7777`）
+- Jellyfin URI 模式（默认：`local`）
+- HTTP 播放传输模式（默认：`add`）
+- Roon Core 显示地址（可选）
+- Roon Extension Gateway 地址（可选）
+
+参数保存在：
+
+`C:\HQPA\hqpa.args`
+
+升级时会保留已有启动参数。
+
+### 访问 HQPA
+
+打开浏览器，访问：
+
+```text
+http://<Windows-IP>:7777
+```
+
+### Windows 服务管理
+
+```powershell
+# 查看服务状态
+Get-Service HQPlayerAssistant
+
+# 启动服务
+Start-Service HQPlayerAssistant
+
+# 停止服务
+Stop-Service HQPlayerAssistant
+
+# 重启服务
+Restart-Service HQPlayerAssistant
+```
+
+服务日志目录：
+
+`C:\HQPA\logs\`
+
+### 升级
+
+下载新版 `hqpa-win-x64.zip`，将其放在安装脚本旁边，以管理员身份打开 PowerShell，执行：
+
+```powershell
+.\install-hqpa-windows.ps1
+```
+
+安装程序停止现有服务，替换 HQPA 可执行文件，然后重新启动服务。原有配置、数据库、播放列表、启动参数及服务账户设置均予以保留。
+
+### 卸载
+
+以管理员身份打开 PowerShell，执行：
+
+```powershell
+.\uninstall-hqpa-windows.ps1
+```
+
+安装程序提供以下三种选择：
+
+1. 删除服务及可执行文件，保留配置和用户数据。
+2. 完全删除 `C:\HQPA`，包括所有配置和用户数据（需要确认）。
+3. 取消卸载，不进行任何修改。
+
+### 独立运行（可选方式）
+
+HQPA 也可以不安装 Windows 服务，直接运行。
+
+解压 ZIP 压缩包，然后执行：
+
+```powershell
+.\hqpa-win-x64.exe
+```
+
+该方式适用于手动运行和测试。
+
+**注意：** 不要同时运行独立可执行文件和 Windows 服务，并让它们使用相同的 HTTP 端口。
+
+**安装目录：** `C:\HQPA`  
+**服务管理：** WinSW / Windows 服务控制管理器  
+**运行方式：** 独立可执行文件，无需安装 Node.js。
