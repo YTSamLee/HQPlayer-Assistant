@@ -17,13 +17,13 @@ HQPlayer Assistant (HQPA) brings local music, HQPlayer Library, UPnP/DLNA, Jelly
 
 ## Download
 
-Download the package for your operating system and architecture from the **Releases** section of this GitHub repository.
+Download the package matching your operating system and architecture from the corresponding platform directory in this repository:
 
-Each platform's installation scripts are available in the corresponding directory:
+- `linux/` — Linux x64 and ARM64 packages, installation and uninstallation scripts
+- `macos/` — macOS ARM64 package, installation and uninstallation scripts
+- `windows/` — Windows x64 package, PowerShell installation and uninstallation scripts
 
-- `linux/` — Linux installation and uninstallation scripts
-- `macos/` — macOS installation and uninstallation scripts
-- `windows/` — Windows PowerShell installation and uninstallation scripts
+Download the required package and its corresponding installation scripts from the same platform directory.
 
 For detailed procedures, see:
 
@@ -32,9 +32,9 @@ For detailed procedures, see:
 
 ## Installation at a Glance
 
-1. Open **Releases** and select the version you want to install.
+1. Open the directory for your operating system in this repository (`linux/`, `macos/`, or `windows/`).
 2. Download the package matching your operating system and architecture.
-3. Download the corresponding installation script from this repository.
+3. Download the installation and uninstallation scripts from the same directory.
 4. Follow the platform-specific instructions in the installation guide.
 
 Do not mix packages and installation scripts from different releases. Review the installation guide before running a script.
@@ -49,11 +49,17 @@ Do not mix packages and installation scripts from different releases. Review the
 - **UPnP / DLNA** — Discover network media servers and browse their music libraries.
 - **Jellyfin** — Browse and play music from a Jellyfin Media Server, using Local File or HTTP Stream playback modes.
 
-### Roon Integration
+### Roon Integration (Optional)
 
-The dedicated **Roon Playing** page connects to Roon Core through the independently deployable Roon Extension Gateway. It provides playback status, playback controls, and queue management.
+HQPA provides a dedicated **Roon Playing** page through an optional, independently deployable component: **Roon Extension HQPA – Gateway**.
 
-The Roon Extension Gateway is a separate component and is not included in the HQPA platform packages listed above. See the installation guide and the Gateway's own distribution instructions for deployment details.
+The Gateway connects HQPA with Roon Core and provides the integration required for Roon Playing, including playback status, zone information, transport controls, queue management, browsing, and album artwork access.
+
+**The Gateway is optional and is not required to install or run the main HQPA application.** Install and configure it only if you want to use the Roon Playing functionality. HQPA's other music sources, playback features, and monitoring functions can be used without the Gateway.
+
+The Gateway runs as an independent service and communicates with HQPA through HTTP APIs and WebSocket connections. It is not included in the HQPA platform packages listed above.
+
+For Gateway installation and configuration, see the [Roon Extension HQPA – Gateway repository](https://github.com/YTSamLee/roon-extension-hqpa).
 
 ### Playback and Monitoring
 
@@ -83,7 +89,7 @@ The default HTTP port is `7777`. Replace `<HQPA-host-IP>` with the IP address or
 - **UPnP / DLNA:** HQPA, HQPlayer, and the UPnP Media Server may run on separate devices, provided network connectivity is available.
 - **Jellyfin Local mode:** Jellyfin Server and HQPlayer must run on the same machine, and HQPlayer must be able to access the media paths.
 - **Jellyfin HTTP Stream mode:** Shared local media paths are not required, but the required Jellyfin and HQPA HTTP endpoints must be reachable by the relevant components.
-- **Roon Playing:** The Roon Extension Gateway must be running and reachable from HQPA. Configure HQPA with the Gateway's address, not the Roon Core address.
+- **Roon Playing (optional):** If you want to use Roon Playing, deploy the [Roon Extension HQPA – Gateway](https://github.com/YTSamLee/roon-extension-hqpa) and make sure it is reachable from HQPA. Configure HQPA with the Gateway's address, not the Roon Core address. The Gateway is not required for other HQPA features.
 
 For detailed requirements, startup parameters, and configuration examples, refer to the [Installation Guide](Installation-Guide.md).
 
@@ -103,7 +109,7 @@ HQPlayer-Assistant/
 └── windows/
 ```
 
-Large platform packages are distributed through GitHub Releases. The repository contains installation scripts and documentation.
+Prebuilt platform packages, installation and uninstallation scripts, and documentation are stored in this repository.
 
 ## License
 

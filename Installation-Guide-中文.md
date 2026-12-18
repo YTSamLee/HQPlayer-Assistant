@@ -42,7 +42,7 @@ sudo ./install-hqpa-linux.sh
 - Jellyfin URI 模式（默认：`local`）
 - HTTP 播放传输模式（默认：`add`）
 - Roon Core 显示地址（可选）
-- Roon Extension Gateway 地址（可选）
+- Roon Extension Gateway 地址（可选；仅用于 Roon Playing）
 
 参数保存在：
 
@@ -160,7 +160,7 @@ sudo ./install-hqpa-macos.sh
 - Jellyfin URI 模式（默认：`local`）
 - HTTP 播放传输模式（默认：`add`）
 - Roon Core 显示地址（可选）
-- Roon Extension Gateway 地址（可选）
+- Roon Extension Gateway 地址（可选；仅用于 Roon Playing）
 
 参数保存在：
 
@@ -279,7 +279,7 @@ Windows Hello PIN 不能代替 Windows 账户密码。
 - Jellyfin URI 模式（默认：`local`）
 - HTTP 播放传输模式（默认：`add`）
 - Roon Core 显示地址（可选）
-- Roon Extension Gateway 地址（可选）
+- Roon Extension Gateway 地址（可选；仅用于 Roon Playing）
 
 参数保存在：
 
@@ -356,3 +356,16 @@ HQPA 也可以不安装 Windows 服务，直接运行。
 **安装目录：** `C:\HQPA`  
 **服务管理：** WinSW / Windows 服务控制管理器  
 **运行方式：** 独立可执行文件，无需安装 Node.js。
+
+---
+
+## Roon 集成（可选）
+
+HQPA 主程序可以独立运行，不依赖 Roon Extension Gateway。Gateway 是一个可选、需要单独部署的组件，**只有在需要使用专用的 Roon Playing 功能时才必须安装**。
+
+**Roon Extension HQPA – Gateway** 负责连接 HQPA 与 Roon Core，为 Roon Playing 提供播放状态、Zone 信息、Transport 控制、队列管理、音乐浏览及专辑封面访问等功能。Gateway 作为独立服务运行，通过 HTTP API 和 WebSocket 与 HQPA 通信。
+
+- Gateway 项目及部署文件：https://github.com/YTSamLee/roon-extension-hqpa
+- 请按照 Gateway 仓库中的说明单独安装和配置。
+- 安装 HQPA 时，只有计划使用 Roon Playing 才需要填写 **Roon Extension Gateway Address**。这里应填写 Gateway 所在主机的 IP 地址和端口，而不是 Roon Core 地址。
+- 如果不使用 Roon Playing，可以不配置 Gateway 地址。HQPA 的其他功能不受影响。
