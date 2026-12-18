@@ -40,7 +40,7 @@ The installer automatically:
 -   Jellyfin URI Mode (default: `local`)
 -   HTTP Play Transport (default: `add`)
 -   Roon Core Display Address (optional)
--   Roon Extension Gateway Address (optional)
+-   Roon Extension Gateway Address (optional; only for Roon Playing)
 
 Parameters are stored in `/opt/hqpa/hqpa.env`.
 
@@ -159,7 +159,7 @@ The installer automatically:
 -   Jellyfin URI Mode (default: `local`)
 -   HTTP Play Transport (default: `add`)
 -   Roon Core Display Address (optional)
--   Roon Extension Gateway Address (optional)
+-   Roon Extension Gateway Address (optional; only for Roon Playing)
 
 Parameters are stored in `/opt/hqpa/hqpa.args`.
 
@@ -283,7 +283,7 @@ The installer prompts for:
 -   Jellyfin URI Mode (default: `local`)
 -   HTTP Play Transport (default: `add`)
 -   Roon Core Display Address (optional)
--   Roon Extension Gateway Address (optional)
+-   Roon Extension Gateway Address (optional; only for Roon Playing)
 
 Parameters are stored in `C:\HQPA\hqpa.args` and preserved during
 upgrades.
@@ -359,3 +359,16 @@ same HTTP port.
 **Installation directory:** `C:\HQPA`\
 **Service management:** WinSW / Windows Service Control Manager\
 **Runtime:** Standalone executable. No Node.js installation required.
+
+------------------------------------------------------------------------
+
+## Optional Roon Integration
+
+HQPA can run independently without the Roon Extension Gateway. The Gateway is an optional, separately deployed component and is **only required if you want to use the dedicated Roon Playing functionality**.
+
+**Roon Extension HQPA – Gateway** connects HQPA with Roon Core and provides the integration required for Roon Playing, including playback status, zone information, transport controls, queue management, browsing, and album artwork access. It runs as an independent service and communicates with HQPA through HTTP APIs and WebSocket connections.
+
+- Gateway project and deployment packages: https://github.com/YTSamLee/roon-extension-hqpa
+- Install and configure the Gateway separately by following the instructions in its repository.
+- During HQPA installation, enter the **Roon Extension Gateway Address** only if you intend to use Roon Playing. This must be the Gateway host address and port, not the Roon Core address.
+- If you do not use Roon Playing, you can leave the Gateway address unconfigured. All other HQPA features remain available without the Gateway.

@@ -17,13 +17,13 @@ HQPlayer Assistant（HQPA）将本地音乐、HQPlayer Library、UPnP/DLNA、Jel
 
 ## 下载
 
-在本 GitHub 仓库的 **Releases** 页面中，选择所需版本，并下载与操作系统及处理器架构对应的安装包。
+请在本仓库对应的平台目录中，下载与操作系统及处理器架构匹配的安装包：
 
-各平台的安装和卸载脚本位于对应目录：
+- `linux/` — Linux x64、ARM64 安装包及安装、卸载脚本
+- `macos/` — macOS ARM64 安装包及安装、卸载脚本
+- `windows/` — Windows x64 安装包及 PowerShell 安装、卸载脚本
 
-- `linux/` — Linux 安装与卸载脚本
-- `macos/` — macOS 安装与卸载脚本
-- `windows/` — Windows PowerShell 安装与卸载脚本
+请从同一平台目录下载所需安装包及对应的安装脚本。
 
 详细安装步骤请参阅：
 
@@ -32,9 +32,9 @@ HQPlayer Assistant（HQPA）将本地音乐、HQPlayer Library、UPnP/DLNA、Jel
 
 ## 快速安装说明
 
-1. 进入仓库的 **Releases** 页面，选择需要安装的版本。
+1. 进入本仓库中对应的操作系统目录（`linux/`、`macos/` 或 `windows/`）。
 2. 下载与操作系统及处理器架构对应的安装包。
-3. 从本仓库下载对应平台的安装脚本。
+3. 从同一目录下载安装和卸载脚本。
 4. 按照安装指南中的平台专属步骤完成安装。
 
 请勿混用不同版本的安装包和安装脚本。运行安装脚本前，请先阅读对应平台的安装指南。
@@ -49,11 +49,17 @@ HQPlayer Assistant（HQPA）将本地音乐、HQPlayer Library、UPnP/DLNA、Jel
 - **UPnP / DLNA** — 自动发现网络媒体服务器并浏览音乐库。
 - **Jellyfin** — 浏览并播放 Jellyfin Media Server 中的音乐，支持 Local File 和 HTTP Stream 两种播放模式。
 
-### Roon 集成
+### Roon 集成（可选）
 
-专用的 **Roon Playing** 页面通过可独立部署的 Roon Extension Gateway 连接 Roon Core，提供播放状态、播放控制和队列管理功能。
+HQPA 通过一个可选、可独立部署的组件 **Roon Extension HQPA – Gateway** 提供专用的 **Roon Playing** 功能。
 
-Roon Extension Gateway 是独立组件，不包含在上述 HQPA 平台安装包中。其部署方式请参阅安装指南及 Gateway 自身的发布说明。
+Gateway 负责连接 HQPA 与 Roon Core，为 Roon Playing 提供所需的集成能力，包括播放状态、Zone 信息、Transport 控制、队列管理、音乐浏览及专辑封面访问。
+
+**Gateway 是可选组件，不是安装或运行 HQPA 主程序的必要条件。** 只有在需要使用 Roon Playing 功能时，才需要单独部署和配置 Gateway。即使不安装 Gateway，HQPA 的其他音乐来源、播放功能及音频监测功能仍可正常使用。
+
+Gateway 作为独立服务运行，通过 HTTP API 和 WebSocket 与 HQPA 通信，不包含在上述 HQPA 平台安装包中。
+
+Gateway 的安装与配置说明请参阅：[Roon Extension HQPA – Gateway 项目](https://github.com/YTSamLee/roon-extension-hqpa)。
 
 ### 播放与监测
 
@@ -83,7 +89,7 @@ http://<HQPA主机IP>:7777
 - **UPnP / DLNA：** 在网络连通的前提下，HQPA、HQPlayer 和 UPnP Media Server 可以分别运行在不同设备上。
 - **Jellyfin Local 模式：** Jellyfin Server 与 HQPlayer 必须运行在同一台机器上，并且 HQPlayer 必须能够访问媒体文件路径。
 - **Jellyfin HTTP Stream 模式：** 不要求共享本地媒体目录，但相关组件必须能够访问所需的 Jellyfin 和 HQPA HTTP 接口。
-- **Roon Playing：** 必须运行 Roon Extension Gateway，并确保 HQPA 能够访问 Gateway。HQPA 配置时应填写 Gateway 地址，而不是 Roon Core 地址。
+- **Roon Playing（可选）：** 如果需要使用 Roon Playing，请单独部署 [Roon Extension HQPA – Gateway](https://github.com/YTSamLee/roon-extension-hqpa)，并确保 HQPA 能够访问 Gateway。HQPA 配置时应填写 Gateway 地址，而不是 Roon Core 地址。不使用 Roon Playing 时，无需部署 Gateway。
 
 详细部署要求、启动参数及配置示例，请参阅[安装指南](Installation-Guide-中文.md)。
 
@@ -103,7 +109,7 @@ HQPlayer-Assistant/
 └── windows/
 ```
 
-较大的平台安装包通过 GitHub Releases 发布。仓库主要保存安装脚本和相关文档。
+各平台预编译安装包、安装与卸载脚本及相关文档均保存在本仓库中。
 
 ## 许可证
 
