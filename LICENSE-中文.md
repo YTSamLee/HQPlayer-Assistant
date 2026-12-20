@@ -1,8 +1,8 @@
 # HQPlayer Assistant 个人使用许可证
 
-**HQPlayer Assistant (HQPA) © 2026 YTSam. All rights reserved.**
+**HQPlayer Assistant (HQPA) © 2026–2027 YTSam. All rights reserved.**
 
-版权所有 © 2026 YTSam。保留所有权利。
+版权所有 © 2026–2027 YTSam。保留所有权利。
 
 版权所有者：YTSam  
 联系邮箱：[563422071@qq.com](mailto:563422071@qq.com)

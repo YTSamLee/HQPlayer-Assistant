@@ -1,8 +1,8 @@
 # HQPlayer Assistant Personal Use License
 
-**HQPlayer Assistant (HQPA) © 2026 YTSam. All rights reserved.**
+**HQPlayer Assistant (HQPA) © 2026–2027 YTSam. All rights reserved.**
 
-Copyright © 2026 YTSam. All rights reserved.
+Copyright © 2026–2027 YTSam. All rights reserved.
 
 Copyright holder: YTSam  
 Contact: [563422071@qq.com](mailto:563422071@qq.com)
