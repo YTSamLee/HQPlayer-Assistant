@@ -1,64 +1,120 @@
 # Changelog
 
+## 2026-12-22
+
+### Improved - Playlist Cover Stack and Loading Performance
+
+**Files changed**
+
+- `public/playlistfile-browser.js`
+- `public/playlistfile-details.js`
+- `public/js/common/playlist-cover.js` (new)
+- `public/css/wmp-cover-stack.css`
+
+**Changes**
+
+- Extracted playlist artwork retrieval, hash-based deduplication, caching and concurrency management into a shared module.
+- Playlist Summary now renders artwork progressively, displaying up to eight distinct covers.
+- Added a Mini Cover Stack to the Playlist File Browser, displaying up to five distinct covers and scanning the first 16 available tracks.
+- Added two-level in-memory artwork caching with LRU eviction.
+- Supports viewport-based lazy loading, global concurrency limits and cancellation of stale requests.
+- The Browser uses incremental rendering to reuse unchanged playlist rows and covers.
+- After saving a playlist, only the corresponding Browser cover is refreshed.
+
+**Impact**
+
+- Improves playlist artwork loading and list refresh performance.
+- Reduces redundant artwork requests, image decoding and DOM reconstruction.
+- Preserves existing playlist management and playback control logic.
+- No new backend APIs or third-party dependencies.
+
+### Improved - Playing Cover Source Selection
+
+**Files changed**
+
+- `public/playing.html`
+- `public/playing-view.js`
+- `public/js/common/playing-driver.js`
+- `public/i18n/en.json`
+- `public/i18n/zh-CN.json`
+
+**Changes**
+
+- Added the **Prefer Local Cover** switch to Display Settings on the Playing page, disabled by default.
+- When disabled, the existing HQPlayer Cover retrieval logic is preserved.
+- When enabled, local file artwork is retrieved in the following order: Metacover → Foldercover → Placeholder Icon.
+- Reuses existing local artwork APIs with path conversion, image validation and protection against stale requests.
+- Saves the preference in `localStorage` and refreshes the cover immediately when the switch is toggled.
+- Supports English and Simplified Chinese localization.
+
+**Impact**
+
+- Affects only local file artwork retrieval on the Playing page.
+- Non-local URIs and Roon Web Display retain their existing behavior.
+- PlayBar always uses HQPlayer Cover.
+- No new backend APIs or third-party dependencies.
+
+------------------------------------------------------------------------
+
 ## 2026-12-19
 
 ### Known Issue - MinimServer AlbumArtist Search
 
-**问题描述**
+**Issue description**
 
-在 UPnP Browse 页面使用 MinimServer 搜索时，未限定 `upnp:class` 的 AlbumArtist 搜索可能触发 MinimServer 内部异常。
+When searching with MinimServer on the UPnP Browse page, an AlbumArtist search without an `upnp:class` restriction may trigger an internal MinimServer exception.
 
-**复现条件**
+**Steps to reproduce**
 
-- 结果类型：All
-- 搜索字段：AlbumArtist
-- 匹配方式：Contains
-- 搜索内容：`swift`
+- Result type: All
+- Search field: AlbumArtist
+- Match type: Contains
+- Search text: `swift`
 
-**错误信息**
+**Error messages**
 
-- UPnP：`SOAP fault (501): Action Search failed`
-- MinimServer：`Internal error: no display name for artwork fileTag 8`
+- UPnP: `SOAP fault (501): Action Search failed`
+- MinimServer: `Internal error: no display name for artwork fileTag 8`
 
-**验证结果**
+**Verification results**
 
-- UPnP Albums：正常。
-- UPnP Browse → Albums：正常。
-- UPnP Browse → Tracks：正常。
-- UPnP Browse → All：异常。
+- UPnP Albums: works normally.
+- UPnP Browse → Albums: works normally.
+- UPnP Browse → Tracks: works normally.
+- UPnP Browse → All: fails.
 
-**处理说明**
+**Resolution notes**
 
-- 根据 MinimServer 内部异常日志及复现结果，初步判断为 MinimServer 自身的 Bug。
-- 临时解决方案：限定搜索结果类型为 Albums 或 Tracks。
-- 与 HQPA 国际化无关。
-- HQPA 暂不修改现有 UPnP 搜索逻辑。
+- Based on the internal MinimServer error log and reproduction results, this is provisionally identified as a bug in MinimServer itself.
+- Workaround: restrict the search result type to Albums or Tracks.
+- Unrelated to HQPA internationalization.
+- HQPA's existing UPnP search logic remains unchanged for now.
 
 ### Added - Internationalization (i18n) Support
 
-**修改文件**
+**Files changed**
 
 - `server.js`
 - `i18n-api.js`
 - `public/js/common/i18n.js`
 - `public/i18n/en.json`
 - `public/i18n/zh-CN.json`
-- 相关页面的 HTML、JavaScript 及前端组件。
+- HTML, JavaScript and frontend components for the relevant pages.
 
-**修改内容**
+**Changes**
 
-- 新增前后端国际化基础架构，支持层级式 JSON 语言字典。
-- 内置英语（`en`）和简体中文（`zh-CN`）。
-- 支持用户通过外部 `i18n/` 目录添加自定义语言包。
-- 新增 `/api/i18n/languages` 和 `/api/i18n/:locale` 接口。
-- 支持语言代码合法性校验，禁止外部语言包覆盖内置语言。
-- 支持静态及动态文本翻译、语言偏好保存和英语回退机制。
-- UI Layout 更名为 UI Settings，新增语言选择功能。
-- 实现页面标题、副标题、菜单、按钮、工具提示、对话框、状态信息、错误提示及无障碍标签的国际化。
-- 确保语言包加载完成后再初始化相关页面及动态视图。
-- 保留音频专业术语、仪表标识、计量单位、设备名称及原始媒体元数据。
+- Added frontend and backend internationalization infrastructure supporting hierarchical JSON language dictionaries.
+- Includes built-in English (`en`) and Simplified Chinese (`zh-CN`).
+- Supports user-defined language packs in an external `i18n/` directory.
+- Added the `/api/i18n/languages` and `/api/i18n/:locale` endpoints.
+- Validates language codes and prevents external language packs from overriding built-in languages.
+- Supports static and dynamic text translation, persistent language preferences and English fallback.
+- Renamed UI Layout to UI Settings and added a language selector.
+- Internationalized page titles, subtitles, menus, buttons, tooltips, dialogs, status messages, error messages and accessibility labels.
+- Ensures that language packs are loaded before initializing the relevant pages and dynamic views.
+- Preserves technical audio terminology, meter labels, units of measurement, device names and original media metadata.
 
-**已完成国际化的页面及模块**
+**Internationalized pages and modules**
 
 - Home / UI Settings
 - About
@@ -107,30 +163,30 @@
   - On-the-Fly Settings
   - HQPlayer Information
 
-**当前进度**
+**Current progress**
 
-- 所有主要功能页面已完成国际化代码改造。
-- 英语和简体中文语言包已覆盖上述页面。
-- 进入公共组件国际化及整体测试阶段。
+- Internationalization code changes have been completed for all major functional pages.
+- English and Simplified Chinese language packs cover the pages listed above.
+- Shared-component internationalization and overall testing are in progress.
 
-**待完成**
+**Remaining work**
 
-- PlayBar 国际化。
-- Queue Actions 及其他公共操作组件的国际化。
-- 公共对话框、Toast、菜单及交互提示的全面检查。
-- 中英文语言包 Key 一致性及完整性检查。
-- 遗漏的硬编码界面文本检查。
-- 所有页面的中英文显示及交互测试。
-- 自定义语言包及英语回退机制测试。
-- 国际化功能的整体回归测试。
+- PlayBar internationalization.
+- Internationalization of Queue Actions and other shared action components.
+- Comprehensive review of shared dialogs, toasts, menus and interaction messages.
+- Check English and Simplified Chinese language packs for key consistency and completeness.
+- Check for remaining hard-coded UI text.
+- Test English and Simplified Chinese display and interactions across all pages.
+- Test custom language packs and English fallback.
+- Perform overall regression testing of internationalization.
 
-**影响范围**
+**Impact**
 
-- 自定义语言包无需重新编译或重启 HQPA。
-- 不改变现有音乐浏览、搜索、播放控制及队列管理逻辑。
-- 不改变音频分析、仪表绘制算法及实时数据订阅机制。
-- 不改变现有业务 API、WebSocket 接口及数据格式。
-- 不新增第三方依赖。
+- Custom language packs do not require recompiling or restarting HQPA.
+- Existing music browsing, search, playback control and queue management logic remains unchanged.
+- Audio analysis, meter rendering algorithms and real-time data subscription mechanisms remain unchanged.
+- Existing application APIs, WebSocket endpoints and data formats remain unchanged.
+- No new third-party dependencies.
 
 ------------------------------------------------------------------------
 
@@ -138,30 +194,30 @@
 
 ### Improved - Playlist Cover Display
 
-**修改文件**
+**Files changed**
 
 - `public/playlistfile-details.js`
 - `public/css/wmp-cover-stack.css`
 - `public/localexplorer.html`
 - `public/playlistmanager.html`
 
-**修改内容**
+**Changes**
 
-- Playlist Summary 新增 WMP Cover Stack 封面堆叠展示。
-- 复用 `/api/local-explorer/metacover` 获取 Embedded Artwork。
-- 新增 `MAX_PLAYLIST_COVERS` 常量，默认最多显示 8 张封面。
-- 根据图片内容 Hash 去重，相同封面只显示一次。
-- 使用纯 JavaScript Hash，避免依赖 Web Crypto API，兼容 HTTP 局域网访问。
-- 封面加载失败时隐藏并重新排列剩余封面；全部失败时显示默认 Playlist 图标。
-- 优化 Summary 布局：Playlist File Path 独占一行，Cover 与文件信息并排显示，操作按钮独占一行。
-- 新增独立 `wmp-cover-stack.css`，复用旧版 WMP Cover Stack 的堆叠、旋转、层级及淡入动画设计。
+- Added a WMP Cover Stack artwork display to Playlist Summary.
+- Reuses `/api/local-explorer/metacover` to retrieve embedded artwork.
+- Added the `MAX_PLAYLIST_COVERS` constant, allowing up to eight covers by default.
+- Deduplicates images by content hash so that identical covers are displayed only once.
+- Uses pure JavaScript hashing instead of the Web Crypto API to remain compatible with local network access over HTTP.
+- Hides failed artwork loads and rearranges the remaining covers; displays the default playlist icon if all artwork fails to load.
+- Improved the Summary layout: the playlist file path occupies its own row, the cover and file information are placed side by side, and action buttons occupy a separate row.
+- Added a dedicated `wmp-cover-stack.css` stylesheet, reusing the earlier WMP Cover Stack design for stacking, rotation, layering and fade-in animations.
 
-**影响范围**
+**Impact**
 
-- Local Files Explorer 和 Local Playlist Manager 共用 Playlist Cover 展示逻辑。
-- 支持 Desktop、Android 和 iOS 浏览器。
-- 不改变 Playlist 文件格式、数据结构及播放控制逻辑。
-- 不新增后端 API。
+- Local Files Explorer and Local Playlist Manager share the same playlist artwork display logic.
+- Supports desktop, Android and iOS browsers.
+- Playlist file formats, data structures and playback control logic remain unchanged.
+- No new backend APIs.
 
 ------------------------------------------------------------------------
 
@@ -169,58 +225,58 @@
 
 ### Fixed - WebSocket Connection and BFCache Recovery
 
-**问题描述**
+**Issue description**
 
-HQPA 页面通过浏览器 Back / Forward 导航时，部分页面进入 Back-Forward Cache（BFCache）后，浏览器会终止已有的 WebSocket 连接。
+When navigating HQPA pages using browser Back / Forward navigation, some pages enter the Back-Forward Cache (BFCache), and the browser may terminate existing WebSocket connections.
 
-可能出现以下问题：
+Possible symptoms include:
 
-- 浏览器提示 `Page entered Back-Forward Cache`。
-- HQPlayer Status WebSocket（`/ws/status`）连接被终止。
-- 从 BFCache 返回后，PlayBar 状态订阅未能正常恢复。
-- Local Library 扫描状态轮询在页面恢复后无法继续。
+- The browser reports `Page entered Back-Forward Cache`.
+- The HQPlayer Status WebSocket (`/ws/status`) is terminated.
+- PlayBar status subscriptions fail to recover correctly after returning from BFCache.
+- Local Library scan status polling fails to resume after the page is restored.
 
-**修改文件**
+**Files changed**
 
 - `public/js/websocket/status-bus.js`
 - `public/local-library-albums.js`
 - `public/locallibrary.js`
 
-**修改内容**
+**Changes**
 
 - `status-bus.js`
-  - 新增统一的 Page Lifecycle 管理。
-  - 页面触发 `pagehide` 时主动停止 StatusBus。
-  - 清除 WebSocket 重连定时器，禁止页面离开后继续自动重连。
-  - 页面通过 BFCache 恢复时（`pageshow` 且 `event.persisted === true`），重新启动 StatusBus。
-  - 统一管理 `/ws/status` WebSocket 的关闭与恢复，避免浏览器进入 BFCache 时被动终止仍然打开的连接。
+  - Added centralized page lifecycle management.
+  - Proactively stops StatusBus when the page fires `pagehide`.
+  - Clears WebSocket reconnection timers to prevent automatic reconnection after leaving the page.
+  - Restarts StatusBus when the page is restored from BFCache (`pageshow` with `event.persisted === true`).
+  - Centralizes the closing and recovery of the `/ws/status` WebSocket to avoid the browser forcibly terminating a still-open connection when entering BFCache.
 
 - `local-library-albums.js`
-  - 完善 PlayBar Driver 的 BFCache 生命周期管理。
-  - 页面离开时停止 PlayBar Driver。
-  - 页面从 BFCache 恢复时重新启动 PlayBar Driver。
-  - 保留原有页面初始化及事件绑定逻辑，避免重复初始化。
+  - Improved BFCache lifecycle management for the PlayBar Driver.
+  - Stops PlayBar Driver when leaving the page.
+  - Restarts PlayBar Driver when the page is restored from BFCache.
+  - Preserves existing page initialization and event binding logic to avoid duplicate initialization.
 
 - `locallibrary.js`
-  - 完善 Local Library 页面资源的 BFCache 生命周期管理。
-  - 页面离开时清理扫描状态轮询、取消历史请求并停止 PlayBar Driver。
-  - 页面从 BFCache 恢复时重新启动 PlayBar Driver。
-  - 如果 Local Library 扫描任务仍在进行，恢复扫描状态轮询。
+  - Improved BFCache lifecycle management for Local Library page resources.
+  - Clears scan status polling, cancels legacy requests and stops PlayBar Driver when leaving the page.
+  - Restarts PlayBar Driver when the page is restored from BFCache.
+  - Resumes scan status polling if a Local Library scan is still in progress.
 
-**影响范围**
+**Impact**
 
-- 统一管理 HQPA 前端共享的 HQPlayer Status WebSocket 生命周期。
-- 改善浏览器 Back / Forward 导航后的 WebSocket 连接恢复。
-- 避免页面进入 BFCache 时因未主动关闭 WebSocket 而产生浏览器强制终止连接的情况。
-- 恢复 Local Library Albums 页面返回后的 PlayBar 状态订阅。
-- 恢复 Local Library 页面返回后的扫描状态更新。
-- 保留各页面原有 Driver、业务逻辑及数据订阅职责。
-- 不改变后端 API、WebSocket 接口及数据格式。
-- 不改变现有 PlayBar 显示与隐藏策略。
+- Centralizes lifecycle management for the HQPlayer Status WebSocket shared by HQPA frontend pages.
+- Improves WebSocket recovery after browser Back / Forward navigation.
+- Avoids forced WebSocket termination on entering BFCache by proactively closing the connection.
+- Restores PlayBar status subscriptions after returning to Local Library Albums.
+- Restores scan status updates after returning to Local Library.
+- Preserves each page's existing drivers, application logic and data subscription responsibilities.
+- Backend APIs, WebSocket endpoints and data formats remain unchanged.
+- Existing PlayBar visibility behavior remains unchanged.
 
-**记录范围说明**
+**Scope notes**
 
-`jellyfin-albums.js`、`hqplayer-library-albums.js` 和 `upnpalbums.js` 原有 BFCache 生命周期逻辑正常，不作为本次新增修改文件。`roon-playing-view.js` 暂不纳入本次修复。
+The existing BFCache lifecycle logic in `jellyfin-albums.js`, `hqplayer-library-albums.js` and `upnpalbums.js` works normally, so these files are not included in this change. `roon-playing-view.js` is not included in this fix for now.
 
 ------------------------------------------------------------------------
 
@@ -228,63 +284,63 @@ HQPA 页面通过浏览器 Back / Forward 导航时，部分页面进入 Back-Fo
 
 ### Improved - Always Show PlayBar
 
-**修改文件**
+**Files changed**
 
 - `public/js/common/playbar.js`
 - `public/js/common/playbar-driver.js`
 - `public/index.html`
 - `public/index.js`
 
-**修改内容**
+**Changes**
 
 - `playbar.js`
-  - 新增 `alwaysShowPlayBar` 开关变量，默认关闭。
-  - 新增 `setPlaybarAlwaysShow(enabled)`，用于控制 PlayBar 是否始终显示。
-  - 开启时强制显示 PlayBar，不受 HQPlayer 播放状态影响。
+  - Added the `alwaysShowPlayBar` flag, disabled by default.
+  - Added `setPlaybarAlwaysShow(enabled)` to control whether PlayBar is always visible.
+  - When enabled, PlayBar is always visible regardless of HQPlayer playback status.
 
 - `playbar-driver.js`
-  - 初始化时从 `localStorage` 读取 PlayBar 显示偏好。
-  - 在 StatusBus 初始化及状态处理之前应用显示设置。
+  - Reads the PlayBar visibility preference from `localStorage` during initialization.
+  - Applies the visibility setting before StatusBus initialization and status processing.
 
 - `public/index.html`
-  - UI Layout 设置窗口新增 **Always Show PlayBar** 开关。
+  - Added an **Always Show PlayBar** switch to the UI Layout settings dialog.
 
 - `public/index.js`
-  - 实现开关状态初始化及事件绑定。
-  - 使用 `localStorage` 保存用户设置。
-  - 切换开关时立即调用 `setPlaybarAlwaysShow()` 更新显示策略。
+  - Implemented switch state initialization and event binding.
+  - Saves the user preference in `localStorage`.
+  - Calls `setPlaybarAlwaysShow()` immediately when the switch is toggled to update the visibility policy.
 
-**影响范围**
+**Impact**
 
-- 开启时，无论 HQPlayer 处于 Playing、Paused、Stopped 或其他状态，PlayBar 始终显示。
-- 关闭时，完全保持原有 PlayBar 显示 / 隐藏逻辑。
-- 用户设置在页面刷新后保留。
-- 默认关闭，不影响现有用户的 PlayBar 显示行为。
+- When enabled, PlayBar remains visible whether HQPlayer is Playing, Paused, Stopped or in another state.
+- When disabled, the original PlayBar visibility logic is fully preserved.
+- The user preference is retained after page refreshes.
+- Disabled by default, so existing users' PlayBar visibility behavior is unaffected.
 
 ### Improved - UPnP Device Discovery
 
-**修改文件**
+**Files changed**
 
 - `upnp-server.js`
 - `public/upnpserver.html`
 - `public/upnpserver.js`
 
-**修改内容**
+**Changes**
 
-- 合并新发现的设备与已有设备记录，避免扫描失败时清空设备缓存。
-- 新增 `lastSeenAt`，记录设备最近一次成功发现的时间。
-- UPnP Media Servers 页面增加 **Last seen**，显示设备最近发现时间。
-- 完善 SSDP Client 生命周期管理，显式等待 `client.start()` 和 `client.stop()` 完成。
-- 增加 SSDP 内部警告及错误日志，便于诊断设备发现失败、组播发送失败和网络接口异常。
-- 改进 Discovery 异常处理，避免异步启动及关闭过程中的错误被忽略。
-- 将 SSDP Discovery 等待时间从 5000ms 调整为 8000ms。
+- Merges newly discovered devices with existing device records to avoid clearing the device cache when a scan fails.
+- Added `lastSeenAt` to record the last successful discovery time of each device.
+- The UPnP Media Servers page now includes **Last seen**, showing the most recent device discovery time.
+- Improved SSDP Client lifecycle management by explicitly awaiting `client.start()` and `client.stop()`.
+- Added internal SSDP warning and error logs to help diagnose discovery failures, multicast transmission failures and network interface errors.
+- Improved discovery exception handling to avoid ignoring errors during asynchronous startup and shutdown.
+- Increased the SSDP discovery timeout from 5000ms to 8000ms.
 
-**影响范围**
+**Impact**
 
-- 提高 UPnP 设备发现及设备缓存的可靠性。
-- 保留暂时无法发现的历史设备记录。
-- 增强 SSDP 故障诊断能力。
-- 不改变现有 UPnP 三层架构、设备发现搜索类型及 API 接口。
+- Improves the reliability of UPnP device discovery and device caching.
+- Retains historical records for devices that are temporarily unavailable.
+- Enhances SSDP troubleshooting capabilities.
+- Existing three-layer UPnP architecture, device discovery search types and API interfaces remain unchanged.
 
 ------------------------------------------------------------------------
 
@@ -292,56 +348,56 @@ HQPA 页面通过浏览器 Back / Forward 导航时，部分页面进入 Back-Fo
 
 ### Fixed - Duplicate TrackPath
 
-**问题描述**
+**Issue description**
 
-HQPA 在构建 HQPlayer Library 缓存时，对 TrackPath 的唯一性检查过于严格。
+HQPA applied an overly strict TrackPath uniqueness check when building the HQPlayer Library cache.
 
-检测到重复路径时直接抛出异常，导致整个 HQPlayer Library 加载失败。
+Duplicate paths caused an exception to be thrown, preventing the entire HQPlayer Library from loading.
 
-此外，路径规范化时将 Windows 和 UNC 路径强制转换为小写，可能导致原本不同的路径产生索引冲突。
+In addition, Windows and UNC paths were forcibly converted to lowercase during normalization, which could cause index collisions between originally distinct paths.
 
-**修改文件**
+**Files changed**
 
 - `hqp-library.js`
 
-**修改内容**
+**Changes**
 
 - `buildCache()`
-  - 重复 TrackPath 不再抛出异常，改为输出 Warning。
-  - 保留全部专辑及曲目记录。
-  - `trackByPath` 索引仅保留首次出现的记录。
+  - Duplicate TrackPath values now generate a warning instead of throwing an exception.
+  - Retains all album and track records.
+  - The `trackByPath` index retains only the first occurrence.
 
 - `normalizePath()`
-  - 取消 Windows 和 UNC 路径的强制小写转换。
-  - 保留原始路径大小写。
-  - 其他路径处理逻辑保持不变。
+  - Removed forced lowercase conversion for Windows and UNC paths.
+  - Preserves the original path case.
+  - Other path handling logic remains unchanged.
 
-**影响范围**
+**Impact**
 
-- 重复 TrackPath 不再导致整个媒体库加载失败。
-- 专辑、曲目及播放列表的数据结构保持不变。
-- 路径反查采用区分大小写的精确匹配。
-- 重复路径反查返回首次建立索引的曲目记录。
-- 无需修改 API 接口及前端页面。
+- Duplicate TrackPath values no longer prevent the entire library from loading.
+- Album, track and playlist data structures remain unchanged.
+- Reverse path lookups use exact, case-sensitive matching.
+- Reverse lookups for duplicate paths return the first indexed record.
+- No changes to APIs or frontend pages are required.
 
 ### Fixed - Empty HQPlayer Library
 
-**问题描述**
+**Issue description**
 
-HQPlayer Library 为空时，LibraryGet 被解析为空字符串，导致 HQPA 初始化媒体库失败，提示 Invalid LibraryGet response。
+When the HQPlayer Library was empty, LibraryGet was parsed as an empty string, causing HQPA library initialization to fail with an Invalid LibraryGet response message.
 
-**修改文件**
+**Files changed**
 
 - `hqp-library.js`
 
-**修改内容**
+**Changes**
 
 - `requireResult()`
-  - 将空 LibraryGet 响应转换为 `{ LibraryDirectory: [] }`。
-  - 其他响应校验逻辑保持不变。
+  - Converts an empty LibraryGet response to `{ LibraryDirectory: [] }`.
+  - Other response validation logic remains unchanged.
 
-**影响范围**
+**Impact**
 
-- 空媒体库可以正常加载，状态为 ready。
-- 不影响非空媒体库及其他 HQPA 功能。
-- 无需修改 API 接口及前端页面。
+- Empty libraries load normally and reach the ready state.
+- Non-empty libraries and other HQPA functionality are unaffected.
+- No changes to APIs or frontend pages are required.
