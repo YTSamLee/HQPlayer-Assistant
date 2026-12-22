@@ -6,20 +6,20 @@
 
 HQPlayer Assistant（HQPA）将本地音乐、HQPlayer Library、UPnP/DLNA、Jellyfin 和 Roon 整合到统一的 Web 界面，提供音乐浏览、播放控制、队列管理及实时音频监测功能。
 
-> 当前版本：`1.2.261220`
+> 当前版本：`1.3.261222`
 
 ## 支持平台
 
 | 平台 | 处理器架构 | 安装包 |
 |---|---|---|
-| Linux | x64 | [hqpa-linux-x64.tar.gz](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.2.261220/hqpa-linux-x64.tar.gz) |
-| Linux | ARM64 | [hqpa-linux-arm64.tar.gz](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.2.261220/hqpa-linux-arm64.tar.gz) |
-| macOS | ARM64（Apple Silicon） | [hqpa-macos-arm64.tar.gz](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.2.261220/hqpa-macos-arm64.tar.gz) |
-| Windows | x64 | [hqpa-win-x64.zip](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.2.261220/hqpa-win-x64.zip) |
+| Linux | x64 | [hqpa-linux-x64.tar.gz](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.3.261222/hqpa-linux-x64.tar.gz) |
+| Linux | ARM64 | [hqpa-linux-arm64.tar.gz](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.3.261222/hqpa-linux-arm64.tar.gz) |
+| macOS | ARM64（Apple Silicon） | [hqpa-macos-arm64.tar.gz](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.3.261222/hqpa-macos-arm64.tar.gz) |
+| Windows | x64 | [hqpa-win-x64.zip](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.3.261222/hqpa-win-x64.zip) |
 
 ## 下载与快速安装
 
-[最新正式版](https://github.com/YTSamLee/HQPlayer-Assistant/releases/latest) · [v1.2.261220 发布页](https://github.com/YTSamLee/HQPlayer-Assistant/releases/tag/v1.2.261220) · [更新日志](CHANGELOG.md)
+[最新正式版](https://github.com/YTSamLee/HQPlayer-Assistant/releases/latest) · [v1.3.261222 发布页](https://github.com/YTSamLee/HQPlayer-Assistant/releases/tag/v1.3.261222) · [更新日志](CHANGELOG.md)
 
 1. 从上表下载与操作系统和处理器架构匹配的安装包。各平台均可独立运行，无需安装 Node.js。
 2. 从下表下载同一平台的安装和卸载脚本，将三个文件放在同一目录。Linux x64 和 ARM64 共用一套脚本。
@@ -27,9 +27,9 @@ HQPlayer Assistant（HQPA）将本地音乐、HQPlayer Library、UPnP/DLNA、Jel
 
 | 平台 | 安装脚本 | 卸载脚本 |
 |---|---|---|
-| Linux | [install-hqpa-linux.sh](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.2.261220/install-hqpa-linux.sh) | [uninstall-hqpa-linux.sh](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.2.261220/uninstall-hqpa-linux.sh) |
-| macOS | [install-hqpa-macos.sh](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.2.261220/install-hqpa-macos.sh) | [uninstall-hqpa-macos.sh](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.2.261220/uninstall-hqpa-macos.sh) |
-| Windows | [install-hqpa-windows.ps1](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.2.261220/install-hqpa-windows.ps1) | [uninstall-hqpa-windows.ps1](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.2.261220/uninstall-hqpa-windows.ps1) |
+| Linux | [install-hqpa-linux.sh](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.3.261222/install-hqpa-linux.sh) | [uninstall-hqpa-linux.sh](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.3.261222/uninstall-hqpa-linux.sh) |
+| macOS | [install-hqpa-macos.sh](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.3.261222/install-hqpa-macos.sh) | [uninstall-hqpa-macos.sh](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.3.261222/uninstall-hqpa-macos.sh) |
+| Windows | [install-hqpa-windows.ps1](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.3.261222/install-hqpa-windows.ps1) | [uninstall-hqpa-windows.ps1](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.3.261222/uninstall-hqpa-windows.ps1) |
 
 ## 主要功能
 
