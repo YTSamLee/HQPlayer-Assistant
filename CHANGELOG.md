@@ -1,6 +1,88 @@
 # Changelog
 
+## 2026-12-23
+
+### Fixed - Junk Filter Display in Playing
+
+**Modified Files**
+- `public/playing-view.js`
+
+**Changes**
+- Fixed incorrect Junk Filter name mapping.
+- Changed the matching field from `value` to `index` to correctly display the active Junk Filter name.
+
+### Improved - Volume Warning Indicator
+
+**Files changed**
+
+- `public/css/range.css`
+- `public/playing-view.js`
+- `public/js/common/playbar.js`
+
+**Changes**
+
+- Added a Warning indicator when the volume exceeds **-3.0 dB**.
+- Changed the range progress bar, slider thumb, and volume value to the Warning color.
+- Applied consistent volume warning behavior to the Playing page and global PlayBar.
+- Updated the warning color in real time while adjusting the volume slider.
+- Automatically restored the normal color when the volume returns to -3.0 dB or below.
+- Preserved existing volume control, Seek, and shared Range functionality.
+
+**Impact**
+
+- Improved visual awareness of high volume levels.
+- No changes to playback control logic or other Range controls.
+- No new backend APIs or third-party dependencies.
+
+### Improved - Queue Cover Display
+
+**Files changed**
+
+- `public/queue.js`
+- `public/queue-view.js`
+- `public/playing-queue.js`
+
+**Changes**
+
+- Replaced the Queue Cover checkbox with a three-state button:
+  - **No Cover** – hides track artwork.
+  - **HQP Cover** – displays artwork provided by HQPlayer.
+  - **Local Cover** – retrieves artwork from local audio files.
+- Added local artwork retrieval using Metacover → Foldercover → Placeholder.
+- Local Cover is available only for local file URIs and paths. Network streams are excluded.
+- Added persistent cover mode preferences using `localStorage`.
+- Applied the same cover selection behavior to the standalone Queue page and Playing Queue Offcanvas.
+- Added a bordered button style with an icon and label for each cover mode.
+
+**Impact**
+
+- Provides consistent Queue artwork display options across HQPA.
+- Existing Queue playback, track management and transport logic remain unchanged.
+- No new backend APIs or third-party dependencies.
+
+------------------------------------------------------------------------
+
 ## 2026-12-22
+
+### Added - Support the Project
+
+**Files changed**
+
+- `public/about.html`
+- `public/aliplay/en.jpg` (new)
+- `public/aliplay/zh-CN.jpg` (new)
+
+**Changes**
+
+- Added a **Support the Project · 支持项目** section to the About page, collapsed by default.
+- Expanding the section displays bilingual support information and English and Chinese Alipay payment QR codes.
+- Displays the same bilingual content in all language environments. QR codes are served as local static assets without requiring access to an external website.
+
+**Impact**
+
+- Donations are entirely voluntary, with no fixed amount, and do not affect any software functionality.
+- Existing About page product information loading logic remains unchanged.
+- No new backend APIs or third-party dependencies.
 
 ### Improved - Playlist Cover Stack and Loading Performance
 

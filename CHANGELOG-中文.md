@@ -1,6 +1,88 @@
 # Changelog
 
+## 2026-12-23
+
+### Fixed - Playing 页面 Junk Filter 显示错误
+
+**修改文件**
+- `public/playing-view.js`
+
+**修改内容**
+- 修复 Junk Filter 名称映射错误。
+- 将匹配字段由 `value` 改为 `index`，确保正确显示当前滤波器名称。
+
+### Improved - Volume Warning Indicator
+
+**修改文件**
+
+- `public/css/range.css`
+- `public/playing-view.js`
+- `public/js/common/playbar.js`
+
+**修改内容**
+
+- 音量高于 **-3.0 dB** 时，自动启用 Warning 黄色提示。
+- 音量滑杆进度条、滑块圆点及音量数值同步切换为 Warning 颜色。
+- Playing 页面和全局 PlayBar 采用统一的音量警告阈值。
+- 用户拖动滑块时实时更新颜色，无需等待 HQPlayer 状态刷新。
+- 音量降至 -3.0 dB 或以下时，自动恢复正常颜色。
+- 保持原有音量控制、Seek 和 Range 公共逻辑不变。
+
+**影响**
+
+- 提高高音量状态的可视辨识度。
+- 不影响其他 Range 控件及播放控制逻辑。
+- 无新增后端 API 或第三方依赖。
+
+### Improved - Queue 封面显示
+
+**修改文件**
+
+- `public/queue.js`
+- `public/queue-view.js`
+- `public/playing-queue.js`
+
+**修改内容**
+
+- 将 Queue 原有的 Cover 复选框改为三状态切换按钮：
+  - **No Cover** – 不显示曲目封面。
+  - **HQP Cover** – 显示 HQPlayer 提供的封面。
+  - **Local Cover** – 获取本地音频文件封面。
+- Local Cover 使用 Metacover → Foldercover → Placeholder 的获取顺序。
+- Local Cover 仅适用于本地文件 URI 和路径，不处理网络流媒体。
+- 使用 `localStorage` 保存封面模式偏好。
+- 独立 Queue 页面与 Playing Queue Offcanvas 采用统一的封面选择方式。
+- 为三状态按钮增加图标、文字标签及边框样式。
+
+**影响**
+
+- 为 Queue 提供三种封面显示模式。
+- 保持 Queue 原有播放控制、曲目管理及 Transport 逻辑不变。
+- 无新增后端 API 或第三方依赖。
+
+------------------------------------------------------------------------
+
 ## 2026-12-22
+
+### Added - Support the Project
+
+**修改文件**
+
+- `public/about.html`
+- `public/aliplay/en.jpg`（新增）
+- `public/aliplay/zh-CN.jpg`（新增）
+
+**修改内容**
+
+- About 页面新增 **Support the Project · 支持项目** 区块，默认折叠。
+- 展开后显示中英文赞助说明及支付宝收款二维码。
+- 所有语言环境统一显示双语内容，二维码使用本地静态资源，无需访问外部网站。
+
+**影响范围**
+
+- 赞助完全自愿，不设固定金额，不影响任何软件功能。
+- 不修改原有 About 产品信息加载逻辑。
+- 不新增后端 API 及第三方依赖。
 
 ### Improved - Playlist Cover Stack and Loading Performance
 
