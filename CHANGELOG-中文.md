@@ -2,10 +2,25 @@
 
 ## 2026-12-23
 
+### Added - 集成 XML Command Reference
+
+**修改文件**
+- `public/hqplayer-api.html`
+- `public/hqplayer-api.js`
+- `public/hqpxml-doc.js`
+
+**修改内容**
+- 将 XML Command Reference 集成到 HQPlayer XML API 页面。
+- 新增 XML API 和 Command Reference 两个独立 Tab。
+- 新增 XML 命令分类导航。
+- 复用现有命令说明、验证状态及 XML 示例。
+- 保留原有 Query 和 Execute 功能。
+
 ### Fixed - Playing 页面 Junk Filter 显示错误
 
 **修改文件**
 - `public/playing-view.js`
+- `public/playing-detailpanel.js`
 
 **修改内容**
 - 修复 Junk Filter 名称映射错误。

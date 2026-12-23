@@ -2,10 +2,25 @@
 
 ## 2026-12-23
 
+### Added - XML Command Reference
+
+**Modified Files**
+- `public/hqplayer-api.html`
+- `public/hqplayer-api.js`
+- `public/hqpxml-doc.js`
+
+**Changes**
+- Integrated XML Command Reference into the HQPlayer XML API page.
+- Added separate XML API and Command Reference tabs.
+- Added category navigation for browsing XML commands.
+- Reused existing command descriptions, verification status and XML examples.
+- Preserved existing Query and Execute functionality.
+
 ### Fixed - Junk Filter Display in Playing
 
 **Modified Files**
 - `public/playing-view.js`
+- `public/playing-detailpanel.js`
 
 **Changes**
 - Fixed incorrect Junk Filter name mapping.
