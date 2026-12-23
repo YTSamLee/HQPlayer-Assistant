@@ -1,7 +1,5 @@
 # HQPlayer Assistant (HQPA) — 平台安装指南
 
-**版本：1.2.261220**
-
 ---
 
 ## 1. 平台：Linux x64
@@ -30,11 +28,11 @@ sudo ./install-hqpa-linux.sh
 
 - 检测 Linux 系统架构。
 - 将 HQPA 安装至 `/opt/hqpa`。
-- 配置 systemd 服务，以当前用户身份运行。
+- 配置 systemd 服务，以执行 `sudo` 命令的原始用户身份运行，而不是以 root 身份运行。
 - 提示配置启动参数。
 - 启用开机自动启动及故障自动重启。
 
-### 启动参数
+### 启动参数配置
 
 安装程序将提示配置以下参数：
 
@@ -44,15 +42,21 @@ sudo ./install-hqpa-linux.sh
 - Roon Core 显示地址（可选）
 - Roon Extension Gateway 地址（可选；仅用于 Roon Playing）
 
-参数保存在：
+启动参数由安装程序写入 `HQPA_ARGS` 环境变量配置项，保存在：
 
 `/opt/hqpa/hqpa.env`
+
+升级时，如果文件中已存在 `HQPA_ARGS`，安装程序会保留原有参数。
+
+各参数的具体含义及可选值请参阅[第 5 节：启动参数说明](#5-启动参数说明)。
 
 ### 访问 HQPA
 
 ```text
 http://<Linux-IP>:7777
 ```
+
+将 `<Linux-IP>` 替换为运行 HQPA 的 Linux 主机 IP 地址。
 
 ### 服务管理
 
@@ -148,11 +152,11 @@ sudo ./install-hqpa-macos.sh
 
 - 将 HQPA 安装至 `/opt/hqpa`。
 - 配置系统级 LaunchDaemon（不是 LaunchAgent）。
-- 服务以执行 `sudo` 命令的当前用户身份运行，而不是以 root 身份运行。
+- 服务以执行 `sudo` 命令的原始用户身份运行，而不是以 root 身份运行。
 - 提示配置启动参数。
 - 启用开机自动启动及故障自动重启。
 
-### 启动参数
+### 启动参数配置
 
 安装程序将提示配置以下参数：
 
@@ -162,15 +166,21 @@ sudo ./install-hqpa-macos.sh
 - Roon Core 显示地址（可选）
 - Roon Extension Gateway 地址（可选；仅用于 Roon Playing）
 
-参数保存在：
+启动参数按每行一个参数的格式保存在：
 
 `/opt/hqpa/hqpa.args`
+
+LaunchDaemon 启动时由 `/opt/hqpa/hqpa-start.sh` 读取该文件。升级时会保留已有启动参数。
+
+各参数的具体含义及可选值请参阅[第 5 节：启动参数说明](#5-启动参数说明)。
 
 ### 访问 HQPA
 
 ```text
 http://<Mac-IP>:7777
 ```
+
+将 `<Mac-IP>` 替换为运行 HQPA 的 Mac 主机 IP 地址。
 
 ### 服务管理
 
@@ -262,7 +272,8 @@ Set-ExecutionPolicy -Scope Process Bypass -Force
 - 解压 HQPA 并安装至 `C:\HQPA`。
 - 下载并配置 WinSW。
 - 将 HQPA 注册为 Windows 服务。
-- 提示输入 Windows 用户账户凭据，并配置服务以该账户身份运行（而不是 LocalSystem）。
+- 首次安装服务时，通过 WinSW 提示配置 Windows 服务账户，使服务以指定账户运行，而不是以 LocalSystem 运行。
+- 升级时保留现有服务注册和服务账户设置。
 - 提示配置 HQPA 启动参数。
 - 启用开机自动启动及故障自动重启。
 - 启动服务。
@@ -271,7 +282,7 @@ Set-ExecutionPolicy -Scope Process Bypass -Force
 
 Windows Hello PIN 不能代替 Windows 账户密码。
 
-### 启动参数
+### 启动参数配置
 
 安装程序将提示配置以下参数：
 
@@ -281,11 +292,13 @@ Windows Hello PIN 不能代替 Windows 账户密码。
 - Roon Core 显示地址（可选）
 - Roon Extension Gateway 地址（可选；仅用于 Roon Playing）
 
-参数保存在：
+启动参数按每行一个参数的格式保存在：
 
 `C:\HQPA\hqpa.args`
 
-升级时会保留已有启动参数。
+安装程序通过 WinSW 的服务配置将这些参数传递给 HQPA。升级时会保留已有启动参数及现有 Windows 服务账户设置。
+
+各参数的具体含义及可选值请参阅[第 5 节：启动参数说明](#5-启动参数说明)。
 
 ### 访问 HQPA
 
@@ -294,6 +307,8 @@ Windows Hello PIN 不能代替 Windows 账户密码。
 ```text
 http://<Windows-IP>:7777
 ```
+
+将 `<Windows-IP>` 替换为运行 HQPA 的 Windows 主机 IP 地址。
 
 ### Windows 服务管理
 
@@ -359,7 +374,121 @@ HQPA 也可以不安装 Windows 服务，直接运行。
 
 ---
 
-## 5. 国际化（i18n）
+## 5. 启动参数说明
+
+HQPA 支持通过命令行参数配置 HTTP 服务、Jellyfin、Roon 和 HTTP 播放列表提交方式。
+
+所有参数均为可选项，未指定时使用默认值。
+
+| 参数 | 默认值 | 说明 |
+| --- | --- | --- |
+| `--port` | `7777` | HQPA HTTP 服务监听端口 |
+| `--jellyfin-uri` | `local` | Jellyfin 播放模式：`local` 或 `httpstream` |
+| `--roon-address` | 空 | Roon Core HTTP 地址；未指定时自动发现 |
+| `--roon-extension-address` | 空 | Roon Extension Gateway 地址 |
+| `--http-playtransport` | `add` | HTTP 播放列表提交方式：`add` 或 `upload` |
+
+### 5.1 HTTP 服务端口
+
+```bash
+--port=7777
+```
+
+指定 HQPA HTTP 服务监听端口，有效范围为 `1–65535`。
+
+### 5.2 Jellyfin 播放模式
+
+```bash
+--jellyfin-uri=local
+```
+
+| 参数值 | 说明 |
+| --- | --- |
+| `local` | 本地文件播放 |
+| `httpstream` | HTTP 流式播放 |
+
+- `local`：HQPlayer 必须能够访问 Jellyfin 媒体库对应的本地文件路径。
+- `httpstream`：HQPA 访问 Jellyfin API，HQPlayer 通过 HTTP 地址读取音频流，无需共享本地音乐目录。
+- 对于经 HQPA 代理的 DSF / DFF 文件，HQPlayer 还必须能够访问 HQPA 的 HTTP 服务。
+
+### 5.3 Roon Core 地址
+
+```bash
+--roon-address=192.168.200.250:9330
+```
+
+指定 Roon Core 的 HTTP 地址。未指定时使用自动发现机制。
+
+### 5.4 Roon Extension Gateway 地址
+
+```bash
+--roon-extension-address=192.168.200.187:9333
+```
+
+指定 Roon Extension Gateway 地址。
+
+只有使用 Roon Playing 功能时才需要配置。
+
+注意：这里填写运行 Roon Extension Gateway 的主机 IP 地址，而不是 Roon Core 地址。
+
+### 5.5 HTTP 播放列表提交方式
+
+```bash
+--http-playtransport=add
+```
+
+| 参数值 | 说明 |
+| --- | --- |
+| `add` | 通过 `PlaylistAdd` 逐曲添加 |
+| `upload` | 通过 `PlaylistUpload` 批量提交 |
+
+默认值：`add`。
+
+此参数由 UPnP 和 Jellyfin HTTP 专辑、播放列表播放共用；Jellyfin 仅在 `httpstream` 模式下生效。
+
+---
+
+## 6. 启动示例
+
+以下示例以 Linux x64 为例。其他平台请替换为对应的可执行文件名称。
+
+### 6.1 基本启动
+
+```bash
+./hqpa-linux-x64
+```
+
+使用默认配置。
+
+### 6.2 启用 Roon 集成
+
+```bash
+./hqpa-linux-x64 \
+  --roon-extension-address=192.168.200.187:9333
+```
+
+### 6.3 启用 Jellyfin HTTP Stream
+
+```bash
+./hqpa-linux-x64 --jellyfin-uri=httpstream
+```
+
+### 6.4 完整配置示例
+
+```bash
+./hqpa-linux-x64 \
+  --port=7777 \
+  --jellyfin-uri=httpstream \
+  --roon-address=192.168.200.250:9330 \
+  --roon-extension-address=192.168.200.187:9333 \
+  --http-playtransport=add
+```
+
+以上地址均为示例，请替换为实际部署环境中的地址。
+
+---
+
+## 7. 国际化（i18n）
 
 HQPA 内置**英语**（`en`）和**简体中文**（`zh-CN`）。打开 HQPA 设置，在“语言”（Language）中选择所需语言并保存。
 
@@ -403,13 +532,17 @@ HQPA 内置**英语**（`en`）和**简体中文**（`zh-CN`）。打开 HQPA �
 - `en.json` 和 `zh-CN.json` 为内置语言包保留，外部文件无法覆盖这两种语言。
 - 语言包只允许使用 JSON 对象和字符串。HQPA 会跳过含有注释、尾随逗号、数组、数字、布尔值或 `null` 的无效语言包。
 
-如果列表中没有新语言，请访问 `http://<HQPA-IP>:7777/api/i18n/languages`。该接口仅列出有效的外部语言包。如果只添加了德语，预期返回 `["de"]`。如果没有看到 `de`，请检查文件位置、文件名、读取权限和 JSON 语法。Windows 用户还应确认实际文件名没有被保存为 `de.json.txt`。
+如果列表中没有新语言，请访问：
+
+`http://<HQPA-IP>:7777/api/i18n/locales`
+
+该接口返回当前可用的语言列表。如果没有看到 `de`，请检查文件位置、文件名、读取权限和 JSON 语法。Windows 用户还应确认实际文件名没有被保存为 `de.json.txt`。
 
 升级 HQPA 后，建议对照最新的英文模板，补充新增条目并更新已有翻译。
 
 ---
 
-## 6. Roon 集成（可选）
+## 8. Roon 集成（可选）
 
 HQPA 主程序可以独立运行，不依赖 Roon Extension Gateway。Gateway 是一个可选、需要单独部署的组件，**只有在需要使用专用的 Roon Playing 功能时才必须安装**。
 
@@ -419,3 +552,22 @@ HQPA 主程序可以独立运行，不依赖 Roon Extension Gateway。Gateway �
 - 请按照 Gateway 仓库中的说明单独安装和配置。
 - 安装 HQPA 时，只有计划使用 Roon Playing 才需要填写 **Roon Extension Gateway Address**。这里应填写 Gateway 所在主机的 IP 地址和端口，而不是 Roon Core 地址。
 - 如果不使用 Roon Playing，可以不配置 Gateway 地址。HQPA 的其他功能不受影响。
+
+Gateway 默认端口为 `9333`：
+
+- HTTP API：`http://<Gateway-IP>:9333`
+- WebSocket：`ws://<Gateway-IP>:9333/ws/state`
+
+HQPA 必须能够访问 Gateway 的 HTTP API 和 WebSocket。
+
+---
+
+## 9. 联系方式
+
+Email: <563422071@qq.com>
+
+---
+
+**HQPlayer Assistant (HQPA)**
+
+Web-based Control and Music Management Interface for HQPlayer.

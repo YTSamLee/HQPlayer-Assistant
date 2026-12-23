@@ -31,6 +31,8 @@ HQPlayer Assistant (HQPA) brings local music, HQPlayer Library, UPnP/DLNA, Jelly
 | macOS | [install-hqpa-macos.sh](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.3.261222/install-hqpa-macos.sh) | [uninstall-hqpa-macos.sh](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.3.261222/uninstall-hqpa-macos.sh) |
 | Windows | [install-hqpa-windows.ps1](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.3.261222/install-hqpa-windows.ps1) | [uninstall-hqpa-windows.ps1](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.3.261222/uninstall-hqpa-windows.ps1) |
 
+For startup arguments, default values, and configuration examples, see the [Installation Guide](Installation-Guide.md).
+
 ## Features
 
 ### Music Sources
@@ -68,7 +70,7 @@ For Gateway installation and configuration, see the [Roon Extension HQPA – Gat
 
 HQPA includes English and Simplified Chinese. Choose your preferred language under **Language** in settings.
 
-To add another language, download the English template from `http://<HQPA-host-IP>:7777/i18n/en.json` and translate the text while preserving keys and placeholders. For German, save the file as `de.json` in the `i18n` folder beside the HQPA executable. Refresh the page to select the new language. See [Section 5 of the Installation Guide](Installation-Guide.md#5-internationalization-i18n).
+To add another language, download the English template from `http://<HQPA-host-IP>:7777/i18n/en.json` and translate the text while preserving keys and placeholders. For German, save the file as `de.json` in the `i18n` folder beside the HQPA executable. Refresh the page to select the new language. See [Section 7 of the Installation Guide](Installation-Guide.md#7-internationalization-i18n).
 
 ## Access
 
@@ -86,10 +88,10 @@ The default HTTP port is `7777`. Replace `<HQPA-host-IP>` with the IP address or
 - **HQPlayer Library:** HQPA must be able to connect to HQPlayer; they do not need to run on the same machine.
 - **UPnP / DLNA:** HQPA, HQPlayer, and the UPnP Media Server may run on separate devices, provided network connectivity is available.
 - **Jellyfin Local mode:** Jellyfin Server and HQPlayer must run on the same machine, and HQPlayer must be able to access the media paths.
-- **Jellyfin HTTP Stream mode:** Shared local media paths are not required, but the required Jellyfin and HQPA HTTP endpoints must be reachable by the relevant components.
+- **Jellyfin HTTP Stream mode:** Shared local media paths are not required. HQPA must be able to access the Jellyfin API, and HQPlayer must be able to access the HTTP audio URL. For DSF / DFF files proxied by HQPA, HQPlayer must also be able to access the HQPA HTTP service.
 - **Roon Playing (optional):** If you want to use Roon Playing, deploy the [Roon Extension HQPA – Gateway](https://github.com/YTSamLee/roon-extension-hqpa) and make sure it is reachable from HQPA. Configure HQPA with the Gateway's address, not the Roon Core address. The Gateway is not required for other HQPA features.
 
-For detailed requirements, startup parameters, and configuration examples, refer to the [Installation Guide](Installation-Guide.md).
+For detailed deployment requirements, startup arguments, and configuration examples, refer to the [Installation Guide](Installation-Guide.md).
 
 ## Repository Structure
 

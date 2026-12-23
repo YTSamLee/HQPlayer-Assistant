@@ -1,25 +1,23 @@
-# HQPlayer Assistant (HQPA) — Platform Installation Guide
-
-**Version: 1.2.261220**
+# HQPlayer Assistant (HQPA) — Installation Guide
 
 ---
 
 ## 1. Platform: Linux x64
 
-### Attachments
+### Installation Files
 
 - `hqpa-linux-x64.tar.gz`
 - `install-hqpa-linux.sh`
 - `uninstall-hqpa-linux.sh`
 
-### Archive contents
+### Archive Contents
 
 - `hqpa-linux-x64`
 
 ### Installation
 
-1.  Download all files and place them in the same directory.
-2.  Open a terminal and execute:
+1. Download all the files listed above and place them in the same directory.
+2. Open a terminal and run:
 
 ```bash
 chmod +x install-hqpa-linux.sh uninstall-hqpa-linux.sh
@@ -28,27 +26,37 @@ sudo ./install-hqpa-linux.sh
 
 The installer automatically:
 
-- Detects the Linux architecture.
-- Installs HQPA into `/opt/hqpa`.
-- Configures a systemd service running under the current user.
-- Prompts for startup parameters.
-- Enables automatic startup and restart on failure.
+- Detects the Linux system architecture.
+- Installs HQPA to `/opt/hqpa`.
+- Configures a systemd service to run under the original user who invoked `sudo`, not as root.
+- Prompts for startup arguments.
+- Enables automatic startup at boot and automatic restart on failure.
 
-### Startup Parameters
+### Startup Argument Configuration
 
-- HTTP Port (default: `7777`)
-- Jellyfin URI Mode (default: `local`)
-- HTTP Play Transport (default: `add`)
-- Roon Core Display Address (optional)
-- Roon Extension Gateway Address (optional; only for Roon Playing)
+The installer prompts for the following settings:
 
-Parameters are stored in `/opt/hqpa/hqpa.env`.
+- HTTP port (default: `7777`)
+- Jellyfin URI mode (default: `local`)
+- HTTP play transport mode (default: `add`)
+- Roon Core display address (optional)
+- Roon Extension Gateway address (optional; only required for Roon Playing)
 
-### Access HQPA
+The startup arguments are stored as the `HQPA_ARGS` setting in:
+
+`/opt/hqpa/hqpa.env`
+
+During an upgrade, if the file already contains an `HQPA_ARGS` entry, the installer preserves the existing arguments.
+
+For details about each argument and its accepted values, see [Section 5: Startup Arguments](#5-startup-arguments).
+
+### Accessing HQPA
 
 ```text
 http://<Linux-IP>:7777
 ```
+
+Replace `<Linux-IP>` with the IP address of the Linux host running HQPA.
 
 ### Service Management
 
@@ -62,83 +70,78 @@ sudo journalctl -u hqpa -f
 
 ### Upgrade
 
-Download the new `hqpa-linux-x64.tar.gz`, place it beside the installer,
-and run:
+Download the new `hqpa-linux-x64.tar.gz` archive, place it beside the installer, and run:
 
 ```bash
 sudo ./install-hqpa-linux.sh
 ```
 
-The installer stops the existing service and replaces the HQPA
-executable. Existing configuration, databases, playlists, startup
-parameters, and other files are preserved.
+The installer stops the existing service and replaces the HQPA executable. Existing configuration, databases, playlists, startup arguments, and other files are retained.
 
 ### Uninstallation
+
+Run:
 
 ```bash
 sudo ./uninstall-hqpa-linux.sh
 ```
 
-Choose one of the following:
+The uninstaller provides three options:
 
-1.  Remove the service and executable while preserving configuration and
-    user data.
-2.  Completely remove `/opt/hqpa`, including all configuration and user
-    data (requires confirmation).
-3.  Cancel without making changes.
+1. Remove the service and executable while retaining configuration and user data.
+2. Completely remove `/opt/hqpa`, including all configuration and user data (confirmation required).
+3. Cancel the uninstallation without making changes.
 
 ---
 
 ## 2. Platform: Linux ARM64
 
-### Attachments
+### Installation Files
 
 - `hqpa-linux-arm64.tar.gz`
 - `install-hqpa-linux.sh`
 - `uninstall-hqpa-linux.sh`
 
-### Archive contents
+### Archive Contents
 
 - `hqpa-linux-arm64`
 
 ### Installation
 
-1.  Download all files and place them in the same directory.
-2.  Open a terminal and execute:
+1. Download all the files listed above and place them in the same directory.
+2. Open a terminal and run:
 
 ```bash
 chmod +x install-hqpa-linux.sh uninstall-hqpa-linux.sh
 sudo ./install-hqpa-linux.sh
 ```
 
-The installer automatically detects ARM64 and selects the corresponding
-executable.
+The installer detects the ARM64 architecture and selects the corresponding executable automatically.
 
-Installation, startup parameter configuration, service management,
-upgrade, and uninstallation are otherwise identical to Linux x64.
+Installation, startup argument configuration, service management, upgrading, and uninstallation are the same as for Linux x64.
 
-**Installation directory:** `/opt/hqpa`\
-**Service management:** systemd\
-**Runtime:** Standalone executable. No Node.js installation required.
+**Installation directory:** `/opt/hqpa`  
+**Service management:** systemd  
+**Runtime:** Standalone executable; Node.js is not required.
 
 ---
 
 ## 3. Platform: macOS ARM64
 
-### Attachments
+### Installation Files
 
 - `hqpa-macos-arm64.tar.gz`
 - `install-hqpa-macos.sh`
 - `uninstall-hqpa-macos.sh`
 
-### Archive contents
+### Archive Contents
 
 - `hqpa-macos-arm64`
 
 ### Installation
 
-1.  Download all files and place them in the same directory.
-2.  Open Terminal and execute:
+1. Download all the files listed above and place them in the same directory.
+2. Open Terminal and run:
 
 ```bash
 chmod +x install-hqpa-macos.sh uninstall-hqpa-macos.sh
@@ -147,27 +150,39 @@ sudo ./install-hqpa-macos.sh
 
 The installer automatically:
 
-- Installs HQPA into `/opt/hqpa`.
-- Configures a system LaunchDaemon (not a LaunchAgent).
-- Runs the service under the user who invoked `sudo`, not as root.
-- Prompts for startup parameters.
-- Enables automatic startup and restart on failure.
+- Installs HQPA to `/opt/hqpa`.
+- Configures a system-wide LaunchDaemon (not a LaunchAgent).
+- Runs the service as the original user who invoked `sudo`, not as root.
+- Prompts for startup arguments.
+- Enables automatic startup at boot and automatic restart.
 
-### Startup Parameters
+### Startup Argument Configuration
 
-- HTTP Port (default: `7777`)
-- Jellyfin URI Mode (default: `local`)
-- HTTP Play Transport (default: `add`)
-- Roon Core Display Address (optional)
-- Roon Extension Gateway Address (optional; only for Roon Playing)
+The installer prompts for the following settings:
 
-Parameters are stored in `/opt/hqpa/hqpa.args`.
+- HTTP port (default: `7777`)
+- Jellyfin URI mode (default: `local`)
+- HTTP play transport mode (default: `add`)
+- Roon Core display address (optional)
+- Roon Extension Gateway address (optional; only required for Roon Playing)
 
-### Access HQPA
+Startup arguments are stored one argument per line in:
+
+`/opt/hqpa/hqpa.args`
+
+At launch, the LaunchDaemon runs `/opt/hqpa/hqpa-start.sh`, which reads this file and passes the arguments to HQPA.
+
+During an upgrade, existing startup arguments are preserved.
+
+For details about each argument and its accepted values, see [Section 5: Startup Arguments](#5-startup-arguments).
+
+### Accessing HQPA
 
 ```text
 http://<Mac-IP>:7777
 ```
+
+Replace `<Mac-IP>` with the IP address of the Mac running HQPA.
 
 ### Service Management
 
@@ -189,72 +204,66 @@ Service logs:
 
 ### Upgrade
 
-Download the new `hqpa-macos-arm64.tar.gz`, place it beside the
-installer, and run:
+Download the new `hqpa-macos-arm64.tar.gz` archive, place it beside the installer, and run:
 
 ```bash
 sudo ./install-hqpa-macos.sh
 ```
 
-The installer stops the existing LaunchDaemon and replaces the HQPA
-executable. Existing configuration, databases, playlists, startup
-parameters, and other files are preserved.
+The installer stops the existing LaunchDaemon and replaces the HQPA executable. Existing configuration, databases, playlists, startup arguments, and other files are retained.
 
 ### Uninstallation
+
+Run:
 
 ```bash
 sudo ./uninstall-hqpa-macos.sh
 ```
 
-Choose one of the following:
+The uninstaller provides three options:
 
-1.  Remove the LaunchDaemon and executable while preserving
-    configuration and user data.
-2.  Completely remove `/opt/hqpa`, including all configuration and user
-    data (requires confirmation).
-3.  Cancel without making changes.
+1. Remove the LaunchDaemon and executable while retaining configuration and user data.
+2. Completely remove `/opt/hqpa`, including all configuration and user data (confirmation required).
+3. Cancel the uninstallation without making changes.
 
-**Installation directory:** `/opt/hqpa`\
-**Service management:** LaunchDaemon\
-**Runtime:** Standalone executable. No Node.js installation required.
+**Installation directory:** `/opt/hqpa`  
+**Service management:** LaunchDaemon  
+**Runtime:** Standalone executable; Node.js is not required.
 
 ---
 
 ## 4. Platform: Windows x64
 
-### Attachments
+### Installation Files
 
 - `hqpa-win-x64.zip`
 - `install-hqpa-windows.ps1`
 - `uninstall-hqpa-windows.ps1`
 
-### Archive contents
+### Archive Contents
 
 - `hqpa-win-x64.exe`
 
 ### Installation
 
-1.  Download all three files and place them in the same directory.
-2.  Open PowerShell as Administrator and navigate to the download directory.
-3.  If script execution is blocked, unblock the downloaded scripts:
+1. Download all three files listed above and place them in the same directory.
+2. Open PowerShell as Administrator and navigate to the download directory.
+3. If Windows blocks the downloaded scripts, unblock them:
 
 ```powershell
 Unblock-File .\install-hqpa-windows.ps1
 Unblock-File .\uninstall-hqpa-windows.ps1
 ```
 
-4.  If the current PowerShell execution policy prevents running the
-    scripts, temporarily allow script execution in the current session:
+4. If the current PowerShell execution policy does not allow scripts to run, temporarily allow script execution in the current session:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process Bypass -Force
 ```
 
-This setting applies only to the current PowerShell session and does not
-permanently change the system execution policy. It is not required when
-the current policy already permits the scripts to run.
+This setting applies only to the current PowerShell session and does not permanently change the system execution policy. Skip this step if the current policy already allows the scripts to run.
 
-5.  Run the installer:
+5. Run the installer:
 
 ```powershell
 .\install-hqpa-windows.ps1
@@ -262,39 +271,45 @@ the current policy already permits the scripts to run.
 
 The installer automatically:
 
-- Extracts HQPA and installs it into `C:\HQPA`.
+- Extracts HQPA and installs it to `C:\HQPA`.
 - Downloads and configures WinSW.
-- Registers HQPA as a Windows Service.
-- Prompts for the Windows user account credentials and configures the
-    service to run under that account (not LocalSystem).
-- Prompts for HQPA startup parameters.
-- Enables automatic startup and restart on failure.
+- Registers HQPA as a Windows service.
+- Prompts for the Windows account credentials and configures the service to run under that account, not as LocalSystem.
+- Prompts for HQPA startup arguments.
+- Enables automatic startup at boot and automatic restart on failure.
 - Starts the service.
 
-During first-time service installation, enter the Windows account
-password when prompted by WinSW. A Windows Hello PIN is not the account
-password.
+During the first-time service installation, WinSW prompts for the Windows account name and password.
 
-### Startup Parameters
+A Windows Hello PIN cannot be used in place of the Windows account password.
 
-The installer prompts for:
+### Startup Argument Configuration
 
-- HTTP Port (default: `7777`)
-- Jellyfin URI Mode (default: `local`)
-- HTTP Play Transport (default: `add`)
-- Roon Core Display Address (optional)
-- Roon Extension Gateway Address (optional; only for Roon Playing)
+The installer prompts for the following settings:
 
-Parameters are stored in `C:\HQPA\hqpa.args` and preserved during
-upgrades.
+- HTTP port (default: `7777`)
+- Jellyfin URI mode (default: `local`)
+- HTTP play transport mode (default: `add`)
+- Roon Core display address (optional)
+- Roon Extension Gateway address (optional; only required for Roon Playing)
 
-### Access HQPA
+Startup arguments are stored one argument per line in:
 
-Open a browser and navigate to:
+`C:\HQPA\hqpa.args`
+
+The installer passes these arguments to HQPA through the WinSW service configuration. During an upgrade, existing startup arguments and the current Windows service account configuration are preserved.
+
+For details about each argument and its accepted values, see [Section 5: Startup Arguments](#5-startup-arguments).
+
+### Accessing HQPA
+
+Open a browser and visit:
 
 ```text
 http://<Windows-IP>:7777
 ```
+
+Replace `<Windows-IP>` with the IP address of the Windows host running HQPA.
 
 ### Windows Service Management
 
@@ -302,90 +317,202 @@ http://<Windows-IP>:7777
 # Check service status
 Get-Service HQPlayerAssistant
 
-# Start service
+# Start the service
 Start-Service HQPlayerAssistant
 
-# Stop service
+# Stop the service
 Stop-Service HQPlayerAssistant
 
-# Restart service
+# Restart the service
 Restart-Service HQPlayerAssistant
 ```
 
-Service logs: `C:\HQPA\logs\`
+Service log directory:
+
+`C:\HQPA\logs\`
 
 ### Upgrade
 
-Download the new `hqpa-win-x64.zip`, place it beside the installer, and
-run PowerShell as Administrator:
+Download the new `hqpa-win-x64.zip` archive, place it beside the installer, open PowerShell as Administrator, and run:
 
 ```powershell
 .\install-hqpa-windows.ps1
 ```
 
-The installer stops the existing service, replaces the HQPA executable,
-and restarts the service. Existing configuration, databases, playlists,
-startup parameters, and service account settings are preserved.
+The installer stops the existing service, replaces the HQPA executable, and starts the service again. Existing configuration, databases, playlists, startup arguments, and service account settings are retained.
 
 ### Uninstallation
 
-Run PowerShell as Administrator:
+Open PowerShell as Administrator and run:
 
 ```powershell
 .\uninstall-hqpa-windows.ps1
 ```
 
-Choose one of the following:
+The uninstaller provides three options:
 
-1.  Remove the service and executable while preserving configuration and
-    user data.
-2.  Completely remove `C:\HQPA`, including all configuration and user
-    data (requires confirmation).
-3.  Cancel without making changes.
+1. Remove the service and executable while retaining configuration and user data.
+2. Completely remove `C:\HQPA`, including all configuration and user data (confirmation required).
+3. Cancel the uninstallation without making changes.
 
-### Standalone Execution (Alternative)
+### Standalone Execution (Optional)
 
-HQPA can also run without Windows Service installation. Extract the ZIP
-archive and execute:
+HQPA can also be run directly without installing it as a Windows service.
+
+Extract the ZIP archive and run:
 
 ```powershell
 .\hqpa-win-x64.exe
 ```
 
-This mode is suitable for manual operation and testing. Do not run the
-standalone executable simultaneously with the Windows Service using the
-same HTTP port.
+This method is suitable for manual operation and testing.
 
-**Installation directory:** `C:\HQPA`\
-**Service management:** WinSW / Windows Service Control Manager\
-**Runtime:** Standalone executable. No Node.js installation required.
+**Note:** Do not run the standalone executable and the Windows service simultaneously on the same HTTP port.
+
+**Installation directory:** `C:\HQPA`  
+**Service management:** WinSW / Windows Service Control Manager  
+**Runtime:** Standalone executable; Node.js is not required.
 
 ---
 
-## 5. Internationalization (i18n)
+## 5. Startup Arguments
 
-HQPA includes **English** (`en`) and **Simplified Chinese** (`zh-CN`). To switch languages, open HQPA settings, choose a language under **Language**, and save your changes.
+HQPA supports command-line arguments for configuring the HTTP service, Jellyfin, Roon, and HTTP playlist submission.
 
-### Add a custom language pack
+All arguments are optional. The defaults are used when an argument is not specified.
 
-You can add other languages without rebuilding HQPA. The following example adds German.
+| Argument | Default | Description |
+| --- | --- | --- |
+| `--port` | `7777` | HTTP listening port for HQPA |
+| `--jellyfin-uri` | `local` | Jellyfin playback mode: `local` or `httpstream` |
+| `--roon-address` | Not set | Roon Core HTTP address; automatic discovery is used when omitted |
+| `--roon-extension-address` | Not set | Roon Extension Gateway address |
+| `--http-playtransport` | `add` | HTTP playlist submission method: `add` or `upload` |
 
-1. Open `http://<HQPA-IP>:7777/i18n/en.json` in a browser and save the English template as `de.json`. Replace `<HQPA-IP>` and `7777` with the address and port of your HQPA server.
-2. Open the file in a text editor. Translate the text inside each string value. Keep the keys, nesting, and any placeholders unchanged.
-3. Save the file as UTF-8. On the machine running HQPA, create an `i18n` folder beside the HQPA executable if needed. Copy `de.json` into that folder.
-4. Refresh the HQPA page, open settings, select **German (Deutsch)** under **Language**, and save. No service restart is required.
+### 5.1 HTTP Service Port
 
-| Platform | German language pack location |
+```bash
+--port=7777
+```
+
+Specifies the HTTP listening port used by HQPA. Valid values are `1–65535`.
+
+### 5.2 Jellyfin Playback Mode
+
+```bash
+--jellyfin-uri=local
+```
+
+| Value | Description |
+| --- | --- |
+| `local` | Local file playback |
+| `httpstream` | HTTP streaming playback |
+
+- `local`: HQPlayer must be able to access the local file paths used by the Jellyfin media library.
+- `httpstream`: HQPA accesses the Jellyfin API, and HQPlayer reads the audio stream over HTTP. The local music directories do not need to be shared.
+- For DSF / DFF files proxied by HQPA, HQPlayer must also be able to access the HQPA HTTP service.
+
+### 5.3 Roon Core Address
+
+```bash
+--roon-address=192.168.200.250:9330
+```
+
+Specifies the Roon Core HTTP address. If omitted, HQPA uses automatic discovery.
+
+### 5.4 Roon Extension Gateway Address
+
+```bash
+--roon-extension-address=192.168.200.187:9333
+```
+
+Specifies the Roon Extension Gateway address.
+
+This parameter is required only when using the Roon Playing feature.
+
+**Note:** Enter the IP address and port of the host running the Gateway, not the Roon Core address.
+
+### 5.5 HTTP Playlist Submission Method
+
+```bash
+--http-playtransport=add
+```
+
+| Value | Description |
+| --- | --- |
+| `add` | Adds tracks individually using `PlaylistAdd` |
+| `upload` | Submits the playlist in a batch using `PlaylistUpload` |
+
+Default: `add`.
+
+This setting is shared by UPnP and Jellyfin HTTP album and playlist playback. For Jellyfin, it applies only when `httpstream` mode is enabled.
+
+---
+
+## 6. Startup Examples
+
+The examples below use the Linux x64 executable. Replace the executable name with the one for your platform when using another operating system.
+
+### 6.1 Basic Startup
+
+```bash
+./hqpa-linux-x64
+```
+
+Starts HQPA with the default settings.
+
+### 6.2 Enable Roon Integration
+
+```bash
+./hqpa-linux-x64 \
+  --roon-extension-address=192.168.200.187:9333
+```
+
+### 6.3 Enable Jellyfin HTTP Stream
+
+```bash
+./hqpa-linux-x64 --jellyfin-uri=httpstream
+```
+
+### 6.4 Full Configuration Example
+
+```bash
+./hqpa-linux-x64 \
+  --port=7777 \
+  --jellyfin-uri=httpstream \
+  --roon-address=192.168.200.250:9330 \
+  --roon-extension-address=192.168.200.187:9333 \
+  --http-playtransport=add
+```
+
+The addresses above are examples. Replace them with the addresses used in your environment.
+
+---
+
+## 7. Internationalization (i18n)
+
+HQPA includes **English** (`en`) and **Simplified Chinese** (`zh-CN`). Open HQPA Settings, select the desired language under **Language**, and save the setting.
+
+### Adding a Custom Language Pack
+
+You can translate the interface and add another language without recompiling HQPA. The following example uses German.
+
+1. Open `http://<HQPA-IP>:7777/i18n/en.json` in a browser and save the English template as `de.json`. Replace `<HQPA-IP>` and `7777` with the actual IP address and port of your HQPA server.
+2. Open the file in a text editor. Translate only the interface strings. Keep the keys, nested structure, and placeholders unchanged.
+3. Save the file using UTF-8 encoding. On the host running HQPA, locate the directory containing the HQPA executable. If there is no `i18n` directory there, create one and place `de.json` inside it.
+4. Refresh the HQPA page, open Settings, select **German (Deutsch)** under **Language**, and save. A service restart is not required.
+
+| Platform | German language pack path |
 | --- | --- |
 | Linux x64 / ARM64 | `/opt/hqpa/i18n/de.json` |
 | macOS ARM64 | `/opt/hqpa/i18n/de.json` |
 | Windows x64 | `C:\HQPA\i18n\de.json` |
 
-For a standalone installation, use the folder containing your executable as the base directory.
+For standalone execution, use the directory containing the HQPA executable.
 
-### German translation example
+### German Translation Example
 
-This excerpt shows how to translate the `common` section. Keep the other sections of the template.
+The following example shows only the `common` section. Keep all other sections from the original template when editing the complete file.
 
 ```json
 {
@@ -400,25 +527,48 @@ This excerpt shows how to translate the `common` section. Keep the other section
 }
 ```
 
-### File names and validation
+### File Naming and Format Validation
 
-- Use a standard language tag followed by `.json`, such as `fr.json` (French), `ja.json` (Japanese), or `pt-BR.json` (Brazilian Portuguese).
-- HQPA reserves `en.json` and `zh-CN.json` for the built-in languages. External files cannot override them.
-- Use only JSON objects and string values. HQPA skips invalid files, including files with comments, trailing commas, arrays, numbers, booleans, or `null` values.
+- Use standard language codes as file names with the `.json` extension. For example, French uses `fr.json`, Japanese uses `ja.json`, and Brazilian Portuguese uses `pt-BR.json`.
+- `en.json` and `zh-CN.json` are reserved for the built-in language packs. External files cannot override them.
+- Language packs may contain only JSON objects and strings. HQPA skips invalid language packs containing comments, trailing commas, arrays, numbers, booleans, or `null`.
 
-If the language does not appear, open `http://<HQPA-IP>:7777/api/i18n/languages`. This endpoint lists only valid external packs. If German is the only one installed, the response should be `["de"]`. If `de` is missing, check the location, filename, read permissions, and JSON syntax. On Windows, make sure the file was not saved as `de.json.txt`.
+If the new language does not appear in the language list, visit:
 
-After upgrading HQPA, compare your translation with the latest English template to find new or changed entries.
+`http://<HQPA-IP>:7777/api/i18n/locales`
+
+This endpoint returns the currently available language list. If `de` is missing, check the file location, file name, read permissions, and JSON syntax. On Windows, also make sure the file has not been saved as `de.json.txt`.
+
+After upgrading HQPA, compare your language pack with the latest English template and add or update translations for any changed entries.
 
 ---
 
-## 6. Optional Roon Integration
+## 8. Roon Integration (Optional)
 
-HQPA can run independently without the Roon Extension Gateway. The Gateway is an optional, separately deployed component and is **only required if you want to use the dedicated Roon Playing functionality**.
+The HQPA main application can run independently and does not require the Roon Extension Gateway. The Gateway is an optional, separately deployed component. **It is required only if you want to use the dedicated Roon Playing feature.**
 
-**Roon Extension HQPA – Gateway** connects HQPA with Roon Core and provides the integration required for Roon Playing, including playback status, zone information, transport controls, queue management, browsing, and album artwork access. It runs as an independent service and communicates with HQPA through HTTP APIs and WebSocket connections.
+**Roon Extension HQPA – Gateway** connects HQPA to Roon Core and provides playback status, Zone information, Transport control, queue management, music browsing, and album cover access for Roon Playing. The Gateway runs as a separate service and communicates with HQPA through an HTTP API and WebSocket.
 
-- Gateway project and deployment packages: https://github.com/YTSamLee/roon-extension-hqpa
-- Install and configure the Gateway separately by following the instructions in its repository.
-- During HQPA installation, enter the **Roon Extension Gateway Address** only if you intend to use Roon Playing. This must be the Gateway host address and port, not the Roon Core address.
-- If you do not use Roon Playing, you can leave the Gateway address unconfigured. All other HQPA features remain available without the Gateway.
+- Gateway project and deployment files: https://github.com/YTSamLee/roon-extension-hqpa
+- Follow the instructions in the Gateway repository to install and configure it separately.
+- When installing HQPA, enter the **Roon Extension Gateway Address** only if you plan to use Roon Playing. Enter the IP address and port of the host running the Gateway, not the Roon Core address.
+- If you do not use Roon Playing, you can leave the Gateway address empty. Other HQPA features are not affected.
+
+The Gateway uses port `9333` by default:
+
+- HTTP API: `http://<Gateway-IP>:9333`
+- WebSocket: `ws://<Gateway-IP>:9333/ws/state`
+
+HQPA must be able to access both the Gateway HTTP API and WebSocket.
+
+---
+
+## 9. Contact
+
+Email: <563422071@qq.com>
+
+---
+
+**HQPlayer Assistant (HQPA)**
+
+Web-based Control and Music Management Interface for HQPlayer.

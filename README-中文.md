@@ -31,6 +31,8 @@ HQPlayer Assistant（HQPA）将本地音乐、HQPlayer Library、UPnP/DLNA、Jel
 | macOS | [install-hqpa-macos.sh](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.3.261222/install-hqpa-macos.sh) | [uninstall-hqpa-macos.sh](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.3.261222/uninstall-hqpa-macos.sh) |
 | Windows | [install-hqpa-windows.ps1](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.3.261222/install-hqpa-windows.ps1) | [uninstall-hqpa-windows.ps1](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.3.261222/uninstall-hqpa-windows.ps1) |
 
+详细启动参数、默认值及配置示例，请参阅[中文安装指南](Installation-Guide-中文.md)。
+
 ## 主要功能
 
 ### 音乐来源
@@ -68,7 +70,7 @@ Gateway 的安装与配置说明请参阅：[Roon Extension HQPA – Gateway 项
 
 HQPA 内置英语和简体中文，可在设置中的“语言”选项切换。
 
-如需添加其他语言，可下载英文模板（`http://<HQPA主机IP>:7777/i18n/en.json`），翻译文本并保留键名和占位符。例如，将德语翻译保存为 `de.json`，放入 HQPA 可执行文件所在目录下的 `i18n` 文件夹。刷新页面后即可选择新语言。详见[安装指南第 5 节](Installation-Guide-中文.md#5-国际化i18n)。
+如需添加其他语言，可下载英文模板（`http://<HQPA主机IP>:7777/i18n/en.json`），翻译文本并保留键名和占位符。例如，将德语翻译保存为 `de.json`，放入 HQPA 可执行文件所在目录下的 `i18n` 文件夹。刷新页面后即可选择新语言。详见[安装指南第 7 节](Installation-Guide-中文.md#7-国际化i18n)。
 
 ## 访问方式
 
@@ -86,7 +88,7 @@ http://<HQPA主机IP>:7777
 - **HQPlayer Library：** HQPA 必须能够连接 HQPlayer；两者不要求运行在同一台机器上。
 - **UPnP / DLNA：** 在网络连通的前提下，HQPA、HQPlayer 和 UPnP Media Server 可以分别运行在不同设备上。
 - **Jellyfin Local 模式：** Jellyfin Server 与 HQPlayer 必须运行在同一台机器上，并且 HQPlayer 必须能够访问媒体文件路径。
-- **Jellyfin HTTP Stream 模式：** 不要求共享本地媒体目录，但相关组件必须能够访问所需的 Jellyfin 和 HQPA HTTP 接口。
+- **Jellyfin HTTP Stream 模式：** 不要求共享本地媒体目录。HQPA 必须能够访问 Jellyfin API，HQPlayer 必须能够访问 HTTP 音频地址。对于经 HQPA 代理的 DSF / DFF 文件，HQPlayer 还必须能够访问 HQPA 的 HTTP 服务。
 - **Roon Playing（可选）：** 如果需要使用 Roon Playing，请单独部署 [Roon Extension HQPA – Gateway](https://github.com/YTSamLee/roon-extension-hqpa)，并确保 HQPA 能够访问 Gateway。HQPA 配置时应填写 Gateway 地址，而不是 Roon Core 地址。不使用 Roon Playing 时，无需部署 Gateway。
 
 详细部署要求、启动参数及配置示例，请参阅[安装指南](Installation-Guide-中文.md)。
