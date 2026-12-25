@@ -2,6 +2,20 @@
 
 ## 2026-12-25
 
+### Fixed - Queue View 本地封面回退
+
+**Modified Files**
+
+- `public/queue-view.js`
+
+**Changes**
+
+- 修复 Folder Cover fallback 使用错误路径的问题，将完整音乐文件路径改为所在目录路径。
+- 新增本地封面目录路径提取逻辑，兼容 Windows、Linux 和 macOS。
+- 优化 Local Cover 加载流程：内嵌封面 → 目录封面 → 默认占位图。
+- 调整图片错误事件监听器的注册顺序，确保能够正确处理初始图片加载失败。
+- 保持 Hide Cover 和 HQP Cover 原有功能不变。
+
 ### Improved - Local Explorer Audio Files
 
 **修改文件**

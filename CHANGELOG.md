@@ -2,6 +2,20 @@
 
 ## 2026-12-25
 
+### Fixed - Queue View Local Cover Fallback
+
+**Modified Files**
+
+- `public/queue-view.js`
+
+**Changes**
+
+- Fixed the Folder Cover fallback by passing the correct directory path instead of the full audio file path.
+- Added local cover directory path extraction for Windows, Linux and macOS.
+- Improved Local Cover loading sequence: embedded artwork → folder artwork → placeholder.
+- Registered the image error handler before assigning the initial image source to ensure loading failures are handled correctly.
+- Preserved existing Hide Cover and HQP Cover functionality.
+
 ### Improved - Local Explorer Audio Files
 
 **Modified Files**
