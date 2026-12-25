@@ -1,5 +1,55 @@
 # Changelog
 
+## 2026-12-25
+
+### Improved - Local Explorer Audio Files
+
+**Modified Files**
+
+- `public/localexplorer.html`
+- `public/explorer-audiofiles.js`
+- `public/explorer-details.js`
+
+**Changes**
+
+- Updated the Audio Files List header layout, placing the page title and Back button on the same row.
+- Moved the Add to HQPlayer and Add to Playlist File batch action buttons into the Summary section.
+- Dynamically show or hide batch action buttons based on the current selection state.
+- Added a `chevron-right` icon to the Audio Files statistics card to indicate that it is clickable and opens the Audio Files List.
+- Updated the Audio Files statistics card to a two-column layout, with the icon, title, and count on the left and the navigation arrow on the right.
+- Increased the arrow size and vertically centered it within the card.
+- Preserved the original layout of the Folders and Playlists statistics cards and existing functionality.
+
+### Improved - Queue Track Interaction
+
+**Modified Files**
+
+- `public/queue-view.js`
+
+**Changes**
+
+- Added click-to-play support for individual Queue tracks.
+- Clicking a track other than the currently playing track starts playback.
+- Added a pointer cursor to indicate clickable tracks.
+- Clicking the currently playing track does not trigger playback.
+- Preserved existing track menu actions.
+
+### Added - Add to Playlist File
+
+**Modified Files**
+
+- `public/playing.html`
+- `public/playing.js`
+
+**Changes**
+
+- Added **Add to Playlist File** to the track actions menu on the Playing page.
+- Users can append the currently playing local track to an existing or newly created playlist file.
+- The menu item is available only for local audio files.
+- Uses the current track's file path directly without requiring HQPA to access the audio file, supporting deployments where HQPlayer and HQPA run on separate machines.
+
+------------------------------------------------------------------------
+
 ## 2026-12-23
 
 ### Added - XML Command Reference

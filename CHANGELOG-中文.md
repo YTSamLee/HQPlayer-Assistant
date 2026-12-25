@@ -1,5 +1,55 @@
 # Changelog
 
+## 2026-12-25
+
+### Improved - Local Explorer Audio Files
+
+**修改文件**
+
+- `public/localexplorer.html`
+- `public/explorer-audiofiles.js`
+- `public/explorer-details.js`
+
+**修改内容**
+
+- 调整 Audio Files List 页面布局，将 Audio Files 标题与返回按钮放在同一行。
+- 将 Add to HQPlayer 和 Add to Playlist File 两个批量操作按钮移至 Summary 区域。
+- 根据曲目选择状态动态显示或隐藏批量操作按钮。
+- Audio Files 统计卡片增加右侧 `chevron-right` 箭头，提示卡片可点击进入 Audio Files List。
+- 调整 Audio Files 统计卡片为左右两列布局，左侧显示图标、标题和数量，右侧显示箭头。
+- 箭头采用较大尺寸并垂直居中。
+- 保持 Folders 和 Playlists 统计卡片原有布局及其他操作逻辑不变。
+
+### Improved - Queue 单行曲目交互
+
+**修改文件**
+
+- `public/queue-view.js`
+
+**修改内容**
+
+- 新增 Queue 单行曲目点击播放功能。
+- 点击非当前播放曲目，自动播放对应曲目。
+- 非当前播放曲目增加 Pointer 光标，提示可点击。
+- 点击当前播放曲目不触发播放。
+- 保留原有曲目菜单操作。
+
+### Added - Add to Playlist File
+
+**修改文件**
+
+- `public/playing.html`
+- `public/playing.js`
+
+**修改内容**
+
+- Playing 页面曲目操作菜单新增 **Add to Playlist File**。
+- 支持将当前播放的本地曲目追加到已有或新建的播放列表文件。
+- 仅在当前音源为本地文件时显示该菜单项。
+- 直接使用当前曲目的文件路径，无需检查 HQPA 本地文件访问权限，支持 HQPlayer 与 HQPA 异机部署。
+
+------------------------------------------------------------------------
+
 ## 2026-12-23
 
 ### Added - 集成 XML Command Reference
