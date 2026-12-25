@@ -6,20 +6,20 @@ English · [简体中文](README-中文.md)
 
 HQPlayer Assistant (HQPA) brings local music, HQPlayer Library, UPnP/DLNA, Jellyfin, and Roon together in one web interface. It provides music browsing, playback control, queue management, and real-time audio monitoring.
 
-> Current version: `1.3.261222`
+> Current version: `1.4.261225`
 
 ## Supported Platforms
 
 | Platform | Architecture | Package |
 |---|---|---|
-| Linux | x64 | [hqpa-linux-x64.tar.gz](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.3.261222/hqpa-linux-x64.tar.gz) |
-| Linux | ARM64 | [hqpa-linux-arm64.tar.gz](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.3.261222/hqpa-linux-arm64.tar.gz) |
-| macOS | ARM64 (Apple Silicon) | [hqpa-macos-arm64.tar.gz](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.3.261222/hqpa-macos-arm64.tar.gz) |
-| Windows | x64 | [hqpa-win-x64.zip](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.3.261222/hqpa-win-x64.zip) |
+| Linux | x64 | [hqpa-linux-x64.tar.gz](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.4.261225/hqpa-linux-x64.tar.gz) |
+| Linux | ARM64 | [hqpa-linux-arm64.tar.gz](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.4.261225/hqpa-linux-arm64.tar.gz) |
+| macOS | ARM64 (Apple Silicon) | [hqpa-macos-arm64.tar.gz](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.4.261225/hqpa-macos-arm64.tar.gz) |
+| Windows | x64 | [hqpa-win-x64.zip](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.4.261225/hqpa-win-x64.zip) |
 
 ## Download and Quick Start
 
-[Latest release](https://github.com/YTSamLee/HQPlayer-Assistant/releases/latest) · [Release v1.3.261222](https://github.com/YTSamLee/HQPlayer-Assistant/releases/tag/v1.3.261222) · [Changelog](CHANGELOG.md)
+[Latest release](https://github.com/YTSamLee/HQPlayer-Assistant/releases/latest) · [Release v1.4.261225](https://github.com/YTSamLee/HQPlayer-Assistant/releases/tag/v1.4.261225) · [Changelog](CHANGELOG.md)
 
 1. Download the package for your operating system and architecture from the table above. All packages run without Node.js.
 2. Download both scripts for your platform below and keep all three files in the same directory. Linux x64 and ARM64 share the same scripts.
@@ -27,9 +27,9 @@ HQPlayer Assistant (HQPA) brings local music, HQPlayer Library, UPnP/DLNA, Jelly
 
 | Platform | Install | Uninstall |
 |---|---|---|
-| Linux | [install-hqpa-linux.sh](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.3.261222/install-hqpa-linux.sh) | [uninstall-hqpa-linux.sh](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.3.261222/uninstall-hqpa-linux.sh) |
-| macOS | [install-hqpa-macos.sh](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.3.261222/install-hqpa-macos.sh) | [uninstall-hqpa-macos.sh](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.3.261222/uninstall-hqpa-macos.sh) |
-| Windows | [install-hqpa-windows.ps1](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.3.261222/install-hqpa-windows.ps1) | [uninstall-hqpa-windows.ps1](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.3.261222/uninstall-hqpa-windows.ps1) |
+| Linux | [install-hqpa-linux.sh](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.4.261225/install-hqpa-linux.sh) | [uninstall-hqpa-linux.sh](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.4.261225/uninstall-hqpa-linux.sh) |
+| macOS | [install-hqpa-macos.sh](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.4.261225/install-hqpa-macos.sh) | [uninstall-hqpa-macos.sh](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.4.261225/uninstall-hqpa-macos.sh) |
+| Windows | [install-hqpa-windows.ps1](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.4.261225/install-hqpa-windows.ps1) | [uninstall-hqpa-windows.ps1](https://github.com/YTSamLee/HQPlayer-Assistant/releases/download/v1.4.261225/uninstall-hqpa-windows.ps1) |
 
 For startup arguments, default values, and configuration examples, see the [Installation Guide](Installation-Guide.md).
 
