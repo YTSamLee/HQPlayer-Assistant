@@ -1,5 +1,85 @@
 # Changelog
 
+## 2026-12-28
+
+### 改进 - 音乐文件浏览器封面显示
+
+- 增加 Folder Cover 和 Playlist Mini Cover Stack。
+- 支持懒加载、并发控制及请求取消。
+- 无可用封面时保留默认图标。
+- Folder Cover 仅使用独立图片文件。
+
+修改文件：
+
+- `public/js/fileexplorer/explorer-browser.js`
+- `public/css/fileexplorer.css`
+
+## 2026-12-28
+
+### 改进 - 音乐文件浏览器
+
+- 采用模块化组件架构重构本地音乐文件浏览器。
+- 将根目录、文件夹和播放列表文件统一为导航节点，播放列表文件作为虚拟目录处理。
+- Desktop 支持拖动调整左右栏宽度，Mobile 支持 Tab 导航切换。
+- 根据目录内容自动调整面板布局。
+- 支持音频文件多选，以及批量添加到 HQPlayer 或播放列表文件。
+- 在 Audio Files 面板内集成 Audio File Details，展示完整音频元数据。
+- 完善文件夹及音频文件的操作菜单。
+- 保留从 Playing 页面反向定位对应音频文件的功能。
+- 为文件夹和播放列表文件节点增加 Folder Cover 和 Mini Cover Stack。
+- 支持封面懒加载、并发控制及请求取消。
+- 无可用封面时保留默认图标。
+- Folder Cover 仅使用独立图片文件，不提取音频文件内嵌封面。
+
+### 改进 - 播放列表文件详情
+
+- 重构播放列表详情界面，统一 Summary Card 和堆叠封面样式。
+- 显示曲目总数、有效曲目数及缺失曲目数。
+- 使用状态图标标识音频文件的有效性。
+- 支持曲目多选、批量添加到 HQPlayer 和批量移除。
+- 支持拖动排序，排序及移除操作后立即保存。
+
+### 改进 - 播放列表管理器
+
+- 基于新版 File Explorer 公共组件重构 Playlist Manager。
+- 保留专用 PlaylistFiles 目录管理机制。
+- 支持 Mini Cover Stack、封面去重、缓存及懒加载。
+- 将旧版 Playlist Manager 保留为 V1。
+
+### 改进 - 播放列表文件选择器
+
+- 复用公共封面加载模块，增加 Mini Cover Stack 支持。
+- 在副标题中增加 PlaylistFiles 目录支持范围说明。
+- 为 Playlist File Picker 和 Playlist Import Picker 增加国际化支持。
+- 尽可能复用已有语言字段，减少重复定义。
+
+### 重构 - 公共组件
+
+- 新增独立的 fileexplorer 公共组件目录。
+- 将 Explorer API、导航、音频文件列表、多选控制及文件详情进行模块化。
+- 将 File Explorer 专用样式分离至独立 CSS 文件。
+- 提高 Music File Explorer、Playlist Manager 和 Audio File Picker 之间的组件复用程度。
+
+### 主要涉及文件
+
+- `public/js/fileexplorer/explorer-api.js`
+- `public/js/fileexplorer/explorer-browser.js`
+- `public/js/fileexplorer/explorer-navigation.js`
+- `public/js/fileexplorer/audiofile-list.js`
+- `public/js/fileexplorer/audiofile-details.js`
+- `public/js/fileexplorer/playlistfile-details.js`
+- `public/js/fileexplorer/selection-controller.js`
+- `public/js/common/playlistfile-picker.js`
+- `public/js/common/playlist-import-picker.js`
+- `public/css/fileexplorer.css`
+- `public/playlistmanager.html`
+- `public/playlistmanager.js`
+- `public/playlistfile-browser.js`
+- `en.json`
+- `zh-CN.json`
+
+------------------------------------------------------------------------
+
 ## 2026-12-25
 
 ### Fixed - Queue View 本地封面回退

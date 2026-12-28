@@ -1,5 +1,85 @@
 # Changelog
 
+## 2026-12-28
+
+### Improved - Music File Explorer Cover Artwork
+
+- Added Folder Cover and Playlist Mini Cover Stack.
+- Added lazy loading, concurrency control, and request cancellation.
+- Retained default icons when artwork is unavailable.
+- Folder Cover uses standalone image files only.
+
+Modified files:
+
+- `public/js/fileexplorer/explorer-browser.js`
+- `public/css/fileexplorer.css`
+
+## 2026-12-28
+
+### Improved - Music File Explorer
+
+- Redesigned the local music file explorer with a modular component architecture.
+- Unified roots, folders, and playlist files as navigation nodes, treating playlist files as virtual folders.
+- Added resizable split panes on desktop and tab-based navigation on mobile.
+- Introduced adaptive pane layouts based on directory contents.
+- Added audio file multi-selection and batch operations for adding files to HQPlayer or playlist files.
+- Integrated Audio File Details into the Audio Files pane with comprehensive audio metadata.
+- Improved folder and audio file action menus.
+- Retained reverse navigation from the Playing page to the corresponding audio file.
+- Added Folder Cover previews and Mini Cover Stack for playlist file nodes.
+- Added artwork lazy loading, concurrency control, and request cancellation.
+- Retained default icons when artwork is unavailable.
+- Folder Cover uses standalone image files without extracting embedded audio artwork.
+
+### Improved - Playlist File Details
+
+- Redesigned the playlist details view with a unified Summary Card and stacked cover artwork.
+- Displayed total, available, and missing track counts.
+- Introduced status icons to indicate audio file availability.
+- Supported track multi-selection, batch addition to HQPlayer, and batch removal.
+- Added drag-and-drop reordering with immediate saving after reordering or removal.
+
+### Improved - Playlist Manager
+
+- Rebuilt Playlist Manager using the new shared File Explorer components.
+- Retained the dedicated PlaylistFiles directory management mechanism.
+- Supported Mini Cover Stack with artwork deduplication, caching, and lazy loading.
+- Retained the previous Playlist Manager as V1.
+
+### Improved - Playlist File Picker
+
+- Added Mini Cover Stack using the shared artwork loading module.
+- Added a subtitle indicating the supported PlaylistFiles directory.
+- Added internationalization support for Playlist File Picker and Playlist Import Picker.
+- Reused existing translation keys wherever possible to reduce duplication.
+
+### Refactored - Shared Components
+
+- Introduced a dedicated fileexplorer component directory.
+- Modularized Explorer API, navigation, audio file lists, selection controls, and file details.
+- Extracted File Explorer styles into a dedicated CSS file.
+- Improved component reusability across Music File Explorer, Playlist Manager, and Audio File Picker.
+
+### Main Files
+
+- `public/js/fileexplorer/explorer-api.js`
+- `public/js/fileexplorer/explorer-browser.js`
+- `public/js/fileexplorer/explorer-navigation.js`
+- `public/js/fileexplorer/audiofile-list.js`
+- `public/js/fileexplorer/audiofile-details.js`
+- `public/js/fileexplorer/playlistfile-details.js`
+- `public/js/fileexplorer/selection-controller.js`
+- `public/js/common/playlistfile-picker.js`
+- `public/js/common/playlist-import-picker.js`
+- `public/css/fileexplorer.css`
+- `public/playlistmanager.html`
+- `public/playlistmanager.js`
+- `public/playlistfile-browser.js`
+- `en.json`
+- `zh-CN.json`
+
+------------------------------------------------------------------------
+
 ## 2026-12-25
 
 ### Fixed - Queue View Local Cover Fallback
