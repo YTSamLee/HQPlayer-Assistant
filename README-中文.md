@@ -6,7 +6,7 @@
 
 HQPlayer Assistant（HQPA）将本地音乐、HQPlayer Library、UPnP/DLNA、Jellyfin 和 Roon 整合到统一的 Web 界面，提供音乐浏览、播放控制、队列管理及实时音频监测功能。
 
-> 当前版本：![最新版本](https://img.shields.io/github/v/release/YTSamLee/HQPlayer-Assistant)
+> 当前版本：![最新版本](https://img.shields.io/github/v/release/YTSamLee/HQPlayer-Assistant) · [更新日志](CHANGELOG-中文.md)
 
 ## 支持平台
 
@@ -19,7 +19,6 @@ HQPlayer Assistant（HQPA）将本地音乐、HQPlayer Library、UPnP/DLNA、Jel
 
 ## 下载与快速安装
 
-[最新正式版](https://github.com/YTSamLee/HQPlayer-Assistant/releases/latest) · [更新日志](CHANGELOG.md)
 
 1. 从上表下载与操作系统和处理器架构匹配的安装包。各平台均可独立运行，无需安装 Node.js。
 2. 从下表下载同一平台的安装和卸载脚本，将三个文件放在同一目录。Linux x64 和 ARM64 共用一套脚本。
