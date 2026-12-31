@@ -6,7 +6,7 @@ English · [简体中文](README-中文.md)
 
 HQPlayer Assistant (HQPA) brings local music, HQPlayer Library, UPnP/DLNA, Jellyfin, and Roon together in one web interface. It provides music browsing, playback control, queue management, and real-time audio monitoring.
 
-> Current version: `1.5.270101`
+> Current version: ![Latest Release](https://img.shields.io/github/v/release/YTSamLee/HQPlayer-Assistant)
 
 ## Supported Platforms
 
@@ -19,7 +19,7 @@ HQPlayer Assistant (HQPA) brings local music, HQPlayer Library, UPnP/DLNA, Jelly
 
 ## Download and Quick Start
 
-[Latest release](https://github.com/YTSamLee/HQPlayer-Assistant/releases/latest) · [Release v1.4.261225](https://github.com/YTSamLee/HQPlayer-Assistant/releases/latest) · [Changelog](CHANGELOG.md)
+[Latest release](https://github.com/YTSamLee/HQPlayer-Assistant/releases/latest) · [Changelog](CHANGELOG.md)
 
 1. Download the package for your operating system and architecture from the table above. All packages run without Node.js.
 2. Download both scripts for your platform below and keep all three files in the same directory. Linux x64 and ARM64 share the same scripts.
