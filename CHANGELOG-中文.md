@@ -3,6 +3,21 @@
 
 ## 2026-12-31
 
+### Improved - Filter / Oversampling Advisor Internationalization
+
+**修改文件**
+
+- `public/filter-advisor.js`
+- `en.json`
+- `zh-CN.json`
+
+**更新内容**
+
+- 新增英文及简体中文国际化支持。
+- 支持标题、参数标签、筛选选项、操作按钮及提示信息的国际化。
+- 保留现有推荐及参数应用逻辑。
+
+
 ### Added - Filter / Oversampling Advisor（滤波器与过采样推荐）
 
 **修改文件**

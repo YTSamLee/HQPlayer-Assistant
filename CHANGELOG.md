@@ -2,6 +2,20 @@
 
 ## 2026-12-31
 
+### Improved - Filter / Oversampling Advisor Internationalization
+
+**Modified Files**
+
+- `public/filter-advisor.js`
+- `en.json`
+- `zh-CN.json`
+
+**Changes**
+
+- Added English and Simplified Chinese localization support.
+- Localized titles, parameter labels, criteria options, action buttons, and status messages.
+- Preserved existing recommendation and parameter application logic.
+
 ### Added - Filter / Oversampling Advisor
 
 **Modified Files**
