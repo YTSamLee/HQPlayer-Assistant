@@ -1,5 +1,55 @@
 # Changelog
 
+## 2026-12-31
+
+### Added - Filter / Oversampling Advisor
+
+**Modified Files**
+
+- `public/playing.html`
+- `public/playing.js`
+- `public/playing-view.js`
+- `public/filter-advisor.js`
+- `public/kb/filters-genres.json`
+- `public/kb/oversampling-genres.json`
+
+**Changes**
+
+- Added Filter / Oversampling Advisor to the Playing page.
+- Added a clickable DSP processing badge with a magic wand icon as the Advisor entry point.
+- Added current track metadata, album artwork, and source/output audio parameters.
+- Automatically detects PCM / SDM output mode and selects the corresponding genre knowledge base.
+- Automatically determines the active 1x / Nx filter category based on the source sample rate.
+- Added five configurable recommendation criteria: Genre, Ratio, Apod, Special Focus, and Quality.
+- Added multilingual genre recognition and automatic criteria initialization based on current playback information.
+- Added filter recommendations based on HQPlayer filter characteristics and genre knowledge bases.
+- Added quality ratings, recommendation sorting, result limits, and single-selection support.
+- Supports applying the selected filter to the current 1x / Nx category or both categories.
+- Optimized typography, card spacing, and responsive Modal layout for desktop and tablet devices.
+- Supports both light and dark themes.
+
+------------------------------------------------------------------------
+
+## 2026-12-30
+
+### Improved - Music File Explorer Folder Actions
+
+**Modified Files**
+
+- `public/js/fileexplorer/explorer-browser.js`
+- `public/js/fileexplorer/audiofile-list.js`
+- `public/css/fileexplorer.css`
+
+**Changes**
+
+- Moved the Folder Actions menu from the Audio Files header to the right side of the Breadcrumb navigation bar.
+- Extracted Folder Actions menu creation into an independent `createFolderActionsMenu()` function.
+- Updated Folder Actions menu visibility based on the current directory and its contents.
+- Preserved existing Folder operations and event handling for HQPlayer playback, adding folder files to HQPlayer, and adding folder files to Playlist File.
+- Preserved existing Audio Files selection, batch actions, and individual track menus.
+
+------------------------------------------------------------------------
+
 ## 2026-12-28
 
 ### Improved - Music File Explorer Cover Artwork
@@ -13,8 +63,6 @@ Modified files:
 
 - `public/js/fileexplorer/explorer-browser.js`
 - `public/css/fileexplorer.css`
-
-## 2026-12-28
 
 ### Improved - Music File Explorer
 
@@ -81,20 +129,6 @@ Modified files:
 ------------------------------------------------------------------------
 
 ## 2026-12-25
-
-### Fixed - Queue View Local Cover Fallback
-
-**Modified Files**
-
-- `public/queue-view.js`
-
-**Changes**
-
-- Fixed the Folder Cover fallback by passing the correct directory path instead of the full audio file path.
-- Added local cover directory path extraction for Windows, Linux and macOS.
-- Improved Local Cover loading sequence: embedded artwork → folder artwork → placeholder.
-- Registered the image error handler before assigning the initial image source to ensure loading failures are handled correctly.
-- Preserved existing Hide Cover and HQP Cover functionality.
 
 ### Improved - Local Explorer Audio Files
 

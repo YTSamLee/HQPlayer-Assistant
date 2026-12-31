@@ -1,5 +1,56 @@
 # Changelog
 
+
+## 2026-12-31
+
+### Added - Filter / Oversampling Advisor（滤波器与过采样推荐）
+
+**修改文件**
+
+- `public/playing.html`
+- `public/playing.js`
+- `public/playing-view.js`
+- `public/filter-advisor.js`
+- `public/kb/filters-genres.json`
+- `public/kb/oversampling-genres.json`
+
+**更新内容**
+
+- Playing 页面新增 Filter / Oversampling Advisor 功能。
+- 在 DSP 处理参数标签中增加魔法棒图标，作为 Advisor 功能入口。
+- 显示当前播放曲目的元数据、专辑封面及输入/输出音频参数。
+- 自动识别 PCM / SDM 输出模式，并加载对应的音乐流派知识库。
+- 根据音源输入采样率自动判断当前使用的 1x / Nx 滤波器类别。
+- 支持 Genre、Ratio、Apod、Special Focus 和 Quality 五项推荐条件，各项条件均可独立调整或关闭。
+- 支持多语言音乐流派识别，并根据当前播放信息自动初始化推荐条件。
+- 结合 HQPlayer 滤波器特性与音乐流派知识库生成推荐结果。
+- 支持星级评价、推荐排序、结果数量限制及单选操作。
+- 支持将选中的滤波器直接应用到 HQPlayer，可应用于当前 1x / Nx 类别或同时应用于两者。
+- 优化字体大小、卡片间距及弹窗布局，适配桌面和平板设备。
+- 支持浅色与深色主题。
+
+------------------------------------------------------------------------
+
+## 2026-12-30
+
+### Improved - Music File Explorer Folder Actions
+
+**修改文件**
+
+- `public/js/fileexplorer/explorer-browser.js`
+- `public/js/fileexplorer/audiofile-list.js`
+- `public/css/fileexplorer.css`
+
+**修改内容**
+
+- 将 Folder 操作三点菜单从 Audio Files 标题栏移动至 Breadcrumb 导航栏最右侧。
+- 将 Folder Actions 菜单创建逻辑抽取为独立的 `createFolderActionsMenu()` 函数。
+- 根据当前目录及其内容动态控制 Folder Actions 菜单的显示与隐藏。
+- 保留原有 Folder 操作及事件处理逻辑，包括播放文件夹、添加文件夹音乐文件到 HQPlayer、添加文件夹音乐文件到 Playlist File。
+- 保留 Audio Files 原有的文件选择、批量操作及单曲三点菜单功能。
+
+------------------------------------------------------------------------
+
 ## 2026-12-28
 
 ### 改进 - 音乐文件浏览器封面显示
@@ -13,8 +64,6 @@
 
 - `public/js/fileexplorer/explorer-browser.js`
 - `public/css/fileexplorer.css`
-
-## 2026-12-28
 
 ### 改进 - 音乐文件浏览器
 
@@ -81,20 +130,6 @@
 ------------------------------------------------------------------------
 
 ## 2026-12-25
-
-### Fixed - Queue View 本地封面回退
-
-**Modified Files**
-
-- `public/queue-view.js`
-
-**Changes**
-
-- 修复 Folder Cover fallback 使用错误路径的问题，将完整音乐文件路径改为所在目录路径。
-- 新增本地封面目录路径提取逻辑，兼容 Windows、Linux 和 macOS。
-- 优化 Local Cover 加载流程：内嵌封面 → 目录封面 → 默认占位图。
-- 调整图片错误事件监听器的注册顺序，确保能够正确处理初始图片加载失败。
-- 保持 Hide Cover 和 HQP Cover 原有功能不变。
 
 ### Improved - Local Explorer Audio Files
 

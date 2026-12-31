@@ -6,7 +6,7 @@
 
 HQPlayer Assistant（HQPA）将本地音乐、HQPlayer Library、UPnP/DLNA、Jellyfin 和 Roon 整合到统一的 Web 界面，提供音乐浏览、播放控制、队列管理及实时音频监测功能。
 
-> 当前版本：`1.4.261229`
+> 当前版本：`1.5.270101`
 
 ## 支持平台
 
