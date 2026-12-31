@@ -6,7 +6,8 @@ English · [简体中文](README-中文.md)
 
 HQPlayer Assistant (HQPA) brings local music, HQPlayer Library, UPnP/DLNA, Jellyfin, and Roon together in one web interface. It provides music browsing, playback control, queue management, and real-time audio monitoring.
 
-> Current version: ![Latest Release](https://img.shields.io/github/v/release/YTSamLee/HQPlayer-Assistant) · [Changelog](CHANGELOG.md)
+> Current version: ![Latest Release](https://img.shields.io/github/v/release/YTSamLee/HQPlayer-Assistant)
+> [![Changelog](https://img.shields.io/badge/Changelog-view-blue)](CHANGELOG.md)
 
 ## Supported Platforms
 
